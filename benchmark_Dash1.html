@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech et DeFi — Comparatif international</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+<style>
+:root{
+  --bg:#f3f0e8;--surface:#fffdf8;--surface-2:#ebe6da;--ink:#141a22;--muted:#5d6672;--line:#ddd5c5;--line-2:#cfc6b4;
+  --focus:#c8692b;--navy:#0c1a2b;
+  --c-MAR:#c9652a;--c-FRA:#3a68c9;--c-NGA:#178a5f;--c-EGY:#8655c4;
+  --st-ok:#178a6b;--st-partiel:#c08714;--st-risk:#c2473a;
+  --g-w:#c94a77;--g-m:#2f62a8;
+  --land:#e6e1d6;--land-line:#fffdf8;--sea:#f7f4ed;
+  --shadow:0 1px 2px #1a14080d,0 8px 24px #1a140812;
+  --radius:18px;
+  --display:"Fraunces Variable",Georgia,"Times New Roman",serif;
+  --sans:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0a121c;--surface:#101b28;--surface-2:#172636;--ink:#edf1f5;--muted:#97a4b3;--line:#21324a;--line-2:#2c4058;
+  --focus:#f0924d;
+  --c-MAR:#f0924d;--c-FRA:#78a2f2;--c-NGA:#41c896;--c-EGY:#b791f2;
+  --st-ok:#3cc49a;--st-partiel:#e8b43c;--st-risk:#f0776a;
+  --g-w:#f07aa3;--g-m:#7aa8f0;
+  --land:#18283a;--land-line:#0d1824;--sea:#0d1824;
+  --shadow:0 1px 2px #0006,0 10px 30px #0005;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+#viewport{height:100%;overflow:auto;overscroll-behavior-y:contain;outline:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{cursor:not-allowed;opacity:.35}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1380px;margin:0 auto;padding-inline:clamp(16px,4vw,52px)}
+.ic{width:18px;height:18px;flex:none;vertical-align:middle}
+.sil{width:26px;height:24px;flex:none;color:var(--cc,currentColor)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#eef3f8;overflow:hidden;padding:26px 0 30px;
+  background:radial-gradient(900px 380px at 88% -20%,#1f6a6c 0,transparent 62%),radial-gradient(700px 300px at -5% 120%,#5a2f1a 0,transparent 60%),linear-gradient(160deg,#0d1c2e,#08111d 75%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0L20 20M72 0L52 20M0 72L20 52M72 72L52 52M36 0V13M36 72V59M0 36H13M72 36H59'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .wrap{position:relative}
+.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9c3d4;font-weight:600}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#5fe0c4;box-shadow:0 0 0 4px #5fe0c425;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #5fe0c400}}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(36px,4.6vw,66px);line-height:1;letter-spacing:-.03em;margin:12px 0 10px}
+.hero h1 em{font-style:italic;font-weight:300;color:#f4b98c}
+.hero .sub{max-width:62ch;color:#bfcfdc;font-size:15px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff22;color:#eef3f8;font-size:13px;font-weight:500;transition:background .2s,transform .2s}
+.tool:hover{background:#ffffff22;transform:translateY(-1px)}
+.tool kbd{font:600 11px var(--sans);padding:2px 6px;border-radius:5px;background:#ffffff1f;color:#cfe0ea}
+.tool.primary{background:#f4b98c;color:#1b120a;border-color:#f4b98c}
+.tool.primary:hover{background:#f8c9a3}
+.tool.primary kbd{background:#1b120a1f;color:#3a2412}
+.pulses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.pulse{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff1a;color:#eef3f8;transition:transform .25s,background .25s,border-color .25s;overflow:hidden;--cc2:color-mix(in srgb,var(--cc) 70%,white)}
+.pulse:hover{transform:translateY(-3px);background:#ffffff13}
+.pulse.on{border-color:var(--cc2);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 28%,transparent),#ffffff08 70%)}
+.pulse.on::after{content:"Focus";position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--cc2);color:#111}
+.pulse-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pulse-top .sil{color:var(--cc2);width:30px;height:28px}
+.pulse-top b{display:block;font-size:15px}
+.pulse-top small{color:#9fb3c3;font-size:11px;letter-spacing:.1em}
+.pulse-num{font-family:var(--display);font-size:clamp(28px,2.6vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.pulse-lbl{font-size:12px;color:#a6b9c8}
+.pulse svg.spark{width:100%;height:38px;margin:8px 0 6px}
+.spark path{fill:none;stroke:var(--cc2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spark .area{fill:var(--cc2);opacity:.14;stroke:none}
+.spark circle{fill:var(--cc2)}
+.pulse-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#d7e3ec;line-height:1.3}
+.pulse-chip i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--st)}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);display:flex;gap:7px;align-items:baseline;transition:background .2s,color .2s}
+.tabs button span{font-size:11px;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums}
+.tabs button:hover{background:var(--surface-2);color:var(--ink)}
+.tabs button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nav-focus{display:flex;align-items:center;gap:4px;flex:none}
+.nav-focus>span{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-right:4px;font-weight:600}
+.nav-focus button{text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 8px;border-radius:8px;border:1px solid var(--line);color:var(--muted);transition:all .2s}
+.nav-focus button[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:#fff}
+
+/* ---------- Generic ---------- */
+main{padding:6px 0 48px;min-height:70vh}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:30px 0 20px}
+.kicker{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--focus)}
+.kicker span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;letter-spacing:0}
+.sec-head h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.03em;line-height:1.05;margin-top:8px}
+.lede{color:var(--muted);margin-top:8px;max-width:70ch}
+.sec-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sec-body{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0002}
+.ghost{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:500;transition:background .2s}
+.ghost:hover{background:var(--surface-2)}
+.ghost .ic{width:15px;height:15px}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--focus)}
+.link .ic{width:15px;height:15px;transition:transform .2s}
+.link:hover .ic{transform:translateX(3px)}
+.field{display:grid;gap:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field select{appearance:none;-webkit-appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line-2);border-radius:12px;padding:9px 34px 9px 12px;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:500;transition:all .2s;background:var(--surface)}
+.chip em{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.chip i,.pill i,.lchip i{width:9px;height:9px;border-radius:50%;background:var(--st,var(--cc));flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] em{background:#ffffff2a;color:inherit}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--st,var(--muted)) 14%,transparent);color:color-mix(in srgb,var(--st,var(--ink)) 80%,var(--ink))}
+.t-ok{--st:var(--st-ok)}.t-partiel{--st:var(--st-partiel)}.t-risk{--st:var(--st-risk)}
+.note{font-size:12px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.synth{border-left:3px solid var(--focus);padding:4px 0 4px 14px;margin-top:16px}
+.synth b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--focus);margin-bottom:4px}
+.synth p{font-size:14px}
+h4{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:18px 0 6px}
+.srcs{list-style:none;margin:0;padding:0}
+.srcs li+li{border-top:1px solid var(--line)}
+.srcs a{display:flex;gap:10px;align-items:flex-start;padding:9px 0;text-decoration:none}
+.srcs a:hover b{text-decoration:underline}
+.srcs .ic{width:16px;height:16px;margin-top:2px;color:var(--focus)}
+.srcs b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.srcs small{display:block;font-size:12px;color:var(--muted)}
+.srcs .ext{margin-left:auto;opacity:.4;width:14px;height:14px}
+.byline{display:flex;flex-wrap:wrap;gap:6px}
+.byline a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;text-decoration:none;padding:5px 10px;border-radius:999px;background:var(--surface-2);transition:background .2s}
+.byline a:hover{background:var(--line)}
+.byline .ic{width:13px;height:13px}
+.tip{position:fixed;z-index:60;pointer-events:none;background:#0c1a2b;color:#eef3f8;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:280px}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:14px}
+.tip .row{display:flex;justify-content:space-between;gap:16px}
+.tip .row i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--cc)}
+
+/* ---------- Map ---------- */
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px}
+.land{position:relative;padding:14px;overflow:hidden;background:var(--sea)}
+.metric-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.metric-chips .chip{white-space:nowrap;font-size:12px;padding:6px 11px}
+.land svg{display:block;width:100%;height:clamp(420px,58vh,660px)}
+.back path{fill:var(--land);stroke:var(--land-line);stroke-width:1}
+.cty{cursor:pointer;outline:none}
+.cty .shape{stroke:var(--land-line);stroke-width:1.2;transition:fill .7s ease,stroke .3s}
+.cty:hover .shape,.cty:focus-visible .shape{stroke:var(--ink);stroke-width:2}
+.cty.on .shape{stroke:var(--cc);stroke-width:3}
+.cty .lead{stroke:var(--muted);stroke-width:1;fill:none}
+.cty .ring{fill:none;stroke:var(--cc);stroke-width:1.5;stroke-dasharray:3 3;opacity:0;transform-box:fill-box;transform-origin:center}
+.cty.on .ring{opacity:1;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cty .pin{fill:var(--surface);stroke:var(--cc);stroke-width:2}
+.cty text{font-family:var(--sans);font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.cty text.amount{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.5px}
+.cty.on text.nm{fill:var(--cc)}
+.legend{position:absolute;left:18px;bottom:78px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--surface) 88%,transparent);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+.legend .ramp{width:110px;height:8px;border-radius:4px}
+.legend .na{width:12px;height:12px;border-radius:3px;border:1px solid var(--line-2);background:repeating-linear-gradient(45deg,var(--muted) 0 1px,transparent 1px 4px)}
+.scrub{display:flex;align-items:center;gap:14px;padding:10px 4px 2px}
+.play{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);flex:none;transition:transform .2s}
+.play:hover{transform:scale(1.06)}
+.play .ic{width:16px;height:16px}
+.years{position:relative;flex:1;display:flex;justify-content:space-between;--p:1}
+.years::before,.years::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:3px;border-radius:3px;background:var(--line);transform:translateY(-50%)}
+.years::after{background:var(--focus);right:auto;width:calc((100% - 28px)*var(--p));transition:width .5s}
+.yr{position:relative;z-index:1;font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line-2);font-variant-numeric:tabular-nums;transition:all .3s}
+.yr[aria-pressed=true]{background:var(--focus);border-color:var(--focus);color:#fff;transform:scale(1.08)}
+.side{background:linear-gradient(160deg,#173a58,#08162a 85%);color:#f2f7fb;padding:26px;border-radius:var(--radius);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.side::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cc) 55%,transparent),transparent 70%);opacity:.6;transition:background .5s}
+.side>*{position:relative}
+.side .ctx{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fc0d6;font-weight:600}
+.side h3{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.02em}
+.side .big{font-family:var(--display);font-size:clamp(52px,5vw,80px);line-height:1;letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums;margin:4px 0}
+.side .muted{color:#b8cad8;font-size:13px}
+.race{position:relative;height:184px;margin:18px 0 12px;border-block:1px solid #ffffff22}
+.race-row{position:absolute;left:0;right:0;top:4px;display:grid;grid-template-columns:12px 72px 1fr 64px;gap:10px;align-items:center;height:42px;font-size:14px;color:#dbe7ef;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.race-row .dot{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.race-row .bar{height:8px;border-radius:5px;background:#ffffff1c;overflow:hidden}
+.race-row .bar span{display:block;height:100%;border-radius:5px;background:color-mix(in srgb,var(--cc) 70%,white);width:0;transition:width .7s cubic-bezier(.3,.8,.3,1)}
+.race-row b{text-align:right;font-variant-numeric:tabular-nums}
+.race-row[aria-pressed=true]{color:#fff;font-weight:700}
+.race-row:hover .nm{text-decoration:underline}
+.side .link{color:#f4b98c;margin-top:auto;padding-top:10px}
+.map-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+
+/* ---------- Law ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters .note{margin-left:auto}
+.law-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
+.mx-wrap{padding:14px;overflow-x:auto}
+.mx{display:grid;grid-template-columns:170px repeat(4,minmax(140px,1fr));gap:6px;min-width:760px}
+.mx-h{display:flex;align-items:center;gap:8px;padding:6px 8px 10px;font-weight:700;font-size:14px;border-bottom:2px solid transparent}
+.mx-h.focus{border-color:var(--cc);color:var(--cc)}
+.mx-h.corner{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.mx-r{display:flex;align-items:center;gap:9px;padding:8px;font-size:13px;font-weight:600}
+.mx-r .ic{color:var(--focus)}
+.mx-cell{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:84px;padding:11px 12px 10px 14px;border-radius:12px;background:color-mix(in srgb,var(--st) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--st) 22%,transparent);transition:transform .2s,box-shadow .2s,opacity .3s,background .2s}
+.mx-cell::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--st)}
+.mx-cell:hover{transform:translateY(-2px);box-shadow:var(--shadow);background:color-mix(in srgb,var(--st) 15%,var(--surface))}
+.mx-cell[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),var(--shadow);background:var(--surface)}
+.mx-cell.dim{opacity:.22}
+.cell-t{font-size:13.5px;font-weight:600;line-height:1.3}
+.cell-s{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:color-mix(in srgb,var(--st) 85%,var(--ink))}
+.detail{padding:22px;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+.detail .ctx{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--cc)}
+.detail .ctx i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.detail h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:8px 0 10px}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.prose p{font-size:14.5px;line-height:1.6}
+.prose p+p{margin-top:8px}
+.detail .ghost{margin-top:16px}
+.print-strip{padding:18px 20px;margin-top:16px}
+.print-strip h3{font-size:15px;margin-bottom:2px}
+.fp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:12px}
+.fp-c{display:grid;gap:8px}
+.fp-c header{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.fp-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.fp-cells button{height:30px;border-radius:7px;background:var(--st);opacity:.85;transition:transform .2s,opacity .2s}
+.fp-cells button:hover{transform:scaleY(1.15);opacity:1}
+.fp-cells button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);opacity:1}
+.fp-c small{font-size:12px;color:var(--muted)}
+.duel-bar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:16px 18px;margin-bottom:14px}
+.duel-bar .swap{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);transition:transform .3s}
+.duel-bar .swap:hover{transform:rotate(180deg)}
+.duel-bar .note{margin-left:auto;font-size:14px;color:var(--ink)}
+.duel-bar .note b{font-family:var(--display);font-size:26px;font-weight:600}
+.duel{display:grid;gap:10px}
+.duel-row{display:grid;grid-template-columns:1fr 170px 1fr;gap:10px;align-items:stretch}
+.duel-row.hl .duel-mid{background:var(--ink);color:var(--bg)}
+.duel-side{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--cc)}
+.duel-side h4{font-size:15px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:8px 0 4px}
+.duel-side p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.duel-side details{margin-top:8px;font-size:12px}
+.duel-side summary{cursor:pointer;color:var(--focus);font-weight:600}
+.duel-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;border-radius:14px;background:var(--surface-2);padding:10px;font-size:13px}
+.duel-mid .ic{color:var(--focus)}
+.duel-mid small{font-size:11px;opacity:.7}
+
+/* ---------- Indicators ---------- */
+.ind-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.legend-chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.lchip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line-2);transition:opacity .2s,background .2s}
+.lchip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.lchip[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--cc)}
+.ind-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.chart-panel{padding:20px 20px 14px;min-width:0}
+.chart-panel h3{font-size:18px;letter-spacing:-.01em}
+.chart-panel .def{font-size:13px;color:var(--muted);margin:4px 0 10px;max-width:80ch}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid line{stroke:var(--line);stroke-width:1}
+.chart .grid line.zero{stroke:var(--muted);stroke-dasharray:4 3}
+.chart text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.chart .seg{fill:none;stroke:var(--cc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease forwards}
+.chart .seg.gap{stroke-dasharray:4 5;stroke-dashoffset:0;opacity:.6;animation:fadein .8s .4s both}
+.chart .seg.focus{stroke-width:4.5}
+.chart .pt{fill:var(--surface);stroke:var(--cc);stroke-width:2.5;animation:fadein .5s .6s both}
+.chart .pt.focus{fill:var(--cc)}
+.chart .lab{font-weight:700;fill:var(--cc);font-size:13px;animation:fadein .5s .8s both}
+.chart .lab tspan{font-weight:500;fill:var(--muted)}
+.chart .guide{stroke:var(--ink);stroke-width:1;opacity:0;transition:opacity .15s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}}
+.rank{display:grid;gap:4px;margin-top:8px}
+.rrow{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:12px;align-items:center;min-height:52px;font-size:14px;border-radius:10px;padding:0 8px}
+.rrow.base{background:color-mix(in srgb,var(--cc) 9%,transparent)}
+.rrow .rn{display:flex;align-items:center;gap:8px;font-weight:600}
+.rrow b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
+.rtrack{position:relative;height:28px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.rtrack.mid::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px solid var(--muted)}
+.rbar{position:absolute;top:9px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--cc) 75%,transparent);transform-origin:var(--o,left);animation:grow .8s cubic-bezier(.3,.8,.3,1) both}
+.rdot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--cc);border:3px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 1px 4px #0003;animation:fadein .4s .6s both}
+.rtrack em{position:absolute;left:8px;top:5px;font-style:normal;font-size:12px;color:var(--muted)}
+@keyframes grow{from{transform:scaleX(0)}}
+.ticks{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:12px;padding:4px 8px 0}
+.ticks div{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.dumb{display:grid;gap:6px;margin-top:10px}
+.drow{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:12px;align-items:center;min-height:54px;padding:0 8px;border-radius:10px}
+.drow.base{background:color-mix(in srgb,var(--cc) 9%,transparent)}
+.drow .rn{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.dtrack{position:relative;height:32px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.dline{position:absolute;top:15px;height:3px;background:var(--line-2);border-radius:2px;transform-origin:left;animation:grow .8s both}
+.ddot{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--surface);animation:fadein .4s .5s both}
+.ddot.w{background:var(--g-w)}.ddot.m{background:var(--g-m)}
+.drow b{text-align:right;font-variant-numeric:tabular-nums}
+.drow b small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.g-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:4px}
+.g-legend span{display:inline-flex;align-items:center;gap:6px}
+.g-legend i{width:11px;height:11px;border-radius:50%}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
+.tbl th,.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tbl thead th{font-size:13px;vertical-align:bottom}
+.tbl thead th div{display:flex;align-items:center;gap:6px}
+.tbl thead th.focus{color:var(--cc)}
+.tbl td{text-align:right;font-variant-numeric:tabular-nums;position:relative}
+.tbl td span{position:relative;z-index:1}
+.tbl td::before{content:"";position:absolute;right:6px;top:50%;height:22px;transform:translateY(-50%);width:calc((100% - 12px)*var(--w,0)/100);background:color-mix(in srgb,var(--cc) 16%,transparent);border-radius:5px;transition:width .6s}
+.tbl td.focus{font-weight:700}
+.tbl tbody th button{display:flex;align-items:center;gap:8px;font-weight:500;text-align:left}
+.tbl tbody th button:hover{color:var(--focus)}
+.tbl tbody th .ic{color:var(--focus);width:16px;height:16px}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.na{color:var(--muted);font-size:12px}
+.kpi{padding:22px;position:sticky;top:76px}
+.kpi .ctx{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--cc)}
+.kpi .ctx i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.kpi .kbig{font-family:var(--display);font-size:58px;font-weight:500;letter-spacing:-.04em;line-height:1;margin:10px 0 4px;color:var(--cc);font-variant-numeric:tabular-nums}
+.kpi .ksub{font-size:13px;color:var(--muted)}
+.kdl{margin:14px 0 0}
+.kdl>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.kdl dt{color:var(--muted)}
+.kdl dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.up{color:var(--st-ok)}.down{color:var(--st-risk)}
+.kpi-switch{display:flex;gap:4px;margin-top:16px}
+.kpi-switch button{flex:1;text-align:center;font-size:11px;font-weight:700;padding:6px 0;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.kpi-switch button[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:#fff}
+.src-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin-top:14px}
+.src-line a{font-weight:600}
+
+/* ---------- Cases ---------- */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.act{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);transition:all .25s;box-shadow:var(--shadow)}
+.act .ic{width:42px;height:42px;padding:9px;border-radius:12px;background:var(--surface-2);color:var(--focus);transition:all .25s}
+.act b{display:block;font-size:16px}
+.act small{font-size:12px;color:var(--muted)}
+.act:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.act[aria-pressed=true]{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 7%,var(--surface))}
+.act[aria-pressed=true] .ic{background:var(--focus);color:#fff}
+.question{font-family:var(--display);font-size:clamp(22px,2.2vw,32px);font-weight:400;letter-spacing:-.02em;line-height:1.25;margin:26px 0 18px;max-width:46ch}
+.question::before{content:"“";color:var(--focus);margin-right:4px}
+.question::after{content:"”";color:var(--focus);margin-left:2px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.route{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden;animation:rise .5s both}
+.route:nth-child(2){animation-delay:.06s}.route:nth-child(3){animation-delay:.12s}.route:nth-child(4){animation-delay:.18s}
+.route::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cc)}
+.route.lead{background:linear-gradient(165deg,color-mix(in srgb,var(--cc) 13%,var(--surface)),var(--surface) 60%)}
+.route header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.route h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.02em;margin-right:auto}
+.route .ans{font-size:16px;line-height:1.55}
+.route .crit{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.route footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ---------- Roadmap ---------- */
+.road{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:26px 20px 20px}
+.road::before{content:"";position:absolute;left:44px;right:44px;top:47px;height:3px;background:var(--line);border-radius:3px}
+.road .prog{position:absolute;left:44px;top:47px;height:3px;background:var(--focus);border-radius:3px;transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.node{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 6px;transition:transform .2s}
+.node .num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surface);border:2.5px solid var(--line-2);font-weight:800;font-size:14px;transition:all .3s;position:relative;z-index:1}
+.node .hz{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--muted);margin-top:6px}
+.node b{font-size:15px;line-height:1.3}
+.node:hover{transform:translateY(-2px)}
+.node.past .num{border-color:var(--focus);color:var(--focus)}
+.node[aria-pressed=true] .num{background:var(--focus);border-color:var(--focus);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--focus) 22%,transparent)}
+.rec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px;margin-top:16px;animation:rise .45s both}
+.rec-num{font-family:var(--display);font-size:110px;line-height:.85;font-weight:300;color:var(--focus);letter-spacing:-.06em}
+.rec h3{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;line-height:1.1;margin:10px 0 4px}
+.rec-sub{color:var(--muted);font-size:14px}
+.rec-body{font-size:17px;line-height:1.6;margin-top:14px;max-width:70ch}
+.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.rec-grid>div{background:var(--surface-2);border-radius:14px;padding:4px 16px 14px}
+.rec-grid p{font-size:14px}
+.inspired{display:flex;gap:6px;flex-wrap:wrap}
+.rec-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* ---------- Sources ---------- */
+.src-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);min-width:min(320px,100%)}
+.search input{border:0;background:transparent;outline:none;flex:1;font-size:14px;min-width:0}
+.search .ic{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.src-card{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .2s,box-shadow .2s;animation:rise .4s both}
+.src-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.src-card .si{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--surface-2);color:var(--focus);flex:none}
+.src-card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.src-card b{display:block;font-size:14px;font-weight:600;line-height:1.35;margin:3px 0}
+.src-card em{font-style:normal;font-size:12px;color:var(--muted)}
+.src-card>.ic{margin-left:auto;opacity:.35;width:15px;height:15px;flex:none}
+.acc{margin-top:16px}
+.acc details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:10px}
+.acc summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+.acc ul{margin:0 0 14px;padding-left:18px;font-size:14px;max-width:90ch}
+.acc li+li{margin-top:6px}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0 0 16px}
+.dict div{border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.dict b{display:block;font-size:14px}
+
+/* ---------- Ask palette ---------- */
+dialog.ask{width:min(640px,94vw);max-height:84vh;border:0;border-radius:20px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 30px 90px #0008;overflow:hidden;margin-top:9vh}
+dialog.ask::backdrop{background:#06101cb0;backdrop-filter:blur(3px)}
+dialog.ask[open]{animation:pop .25s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.ask-form{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ask-form input{flex:1;border:0;background:transparent;outline:none;font-size:17px;min-width:0}
+.ask-form .ic{color:var(--muted)}
+kbd{font:600 11px var(--sans);padding:3px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.ask-body{max-height:calc(84vh - 66px);overflow:auto;padding:8px 10px 14px}
+#answer:not(:empty){padding:12px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:6px;font-size:14.5px}
+#answer p+p{margin-top:8px}
+.ans-block{border-left:3px solid var(--cc);padding:2px 0 2px 12px;margin-top:12px}
+.ans-block b{display:block;margin-bottom:4px}
+.cmd-g{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;padding:10px 10px 4px}
+.cmd{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;font-size:14px}
+.cmd:hover,.cmd:focus-visible{background:var(--surface-2);outline:none}
+.cmd .ic{color:var(--focus);width:16px;height:16px}
+.cmd small{margin-left:auto;color:var(--muted);font-size:12px}
+
+/* ---------- Present & footer ---------- */
+.present-bar{display:none}
+body.present .hero{display:none}
+body.present main{font-size:110%}
+body.present .present-bar{display:flex;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:40;gap:12px;align-items:center;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;box-shadow:0 10px 30px #0005}
+.present-bar button{font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff22}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1100px){
+  .atlas,.law-grid,.ind-grid{grid-template-columns:1fr}
+  .detail,.kpi{position:static;max-height:none}
+  .fp{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .pulses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .routes,.acts{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr;row-gap:22px}
+  .road::before,.road .prog{display:none}
+  .rec{grid-template-columns:1fr;gap:6px}.rec-num{font-size:64px}
+  .rec-grid{grid-template-columns:1fr}
+  .duel-row{grid-template-columns:1fr}
+  .duel-mid{flex-direction:row;justify-content:flex-start;order:-1}
+  .nav-focus>span{display:none}
+  .land svg{height:auto}
+  .legend{bottom:auto;top:62px}
+  .filters .note{margin-left:0;width:100%}
+}
+@media(max-width:560px){
+  .nav-in{flex-direction:column;align-items:stretch;gap:0}
+  .nav-focus{padding-bottom:8px}
+  .nav-focus button{flex:1}
+  .rrow,.ticks,.drow{grid-template-columns:86px minmax(0,1fr) 62px;gap:8px}
+  .fp{grid-template-columns:1fr}
+  .tool span.lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  html,body{height:auto;overflow:visible}#viewport{height:auto;overflow:visible}
+  .nav,.tools,.scrub,.sec-actions,.present-bar,.metric-chips,footer{display:none!important}
+  .hero{padding:12px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .panel,.route,.src-card{box-shadow:none;break-inside:avoid}
+  .detail,.kpi{position:static;max-height:none}
+}
+</style>
+</head>
+<body>
+<div id="viewport" role="region" aria-label="Comparatif Fintech et DeFi" tabindex="-1">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow"><i></i>Veille réglementaire · 13 décembre 2026</p>
+        <h1>Fintech &amp; DeFi, <em>quatre trajectoires</em></h1>
+        <p class="sub">Maroc, France, Nigéria et Égypte : cadres juridiques, usages financiers et pistes pour le Maroc. Cliquez un pays pour le suivre dans toutes les vues.</p>
+      </div>
+      <div class="tools">
+        <button class="tool primary" data-act="ask"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 5 5"/></svg><span class="lbl">Poser une question</span><kbd id="kk">⌘K</kbd></button>
+        <button class="tool" data-act="present"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3ZM12 16v4m-4 0h8"/></svg><span class="lbl">Présenter</span></button>
+        <button class="tool" data-act="theme" aria-label="Changer de thème"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+      </div>
+    </div>
+    <div class="pulses" id="pulses"></div>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="Sections du benchmark"></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap"><span>Textes et publications institutionnels · Global Findex 2025, Banque mondiale (CC BY 4.0) · Fonds de carte Natural Earth</span><span>Raccourcis : ⌘K rechercher · ← → en mode présentation</span></div></footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="present-bar" id="pbar"><button data-act="prev" aria-label="Section précédente">←</button><span id="pbar-l"></span><button data-act="next" aria-label="Section suivante">→</button><button data-act="present">Quitter</button></div>
+<script type="application/json" id="dataset">{"sources":{"maBank":["AMDIE · texte législatif marocain","Loi 103-12 du 24 décembre 2014, art. 15, 16 et 34","https://amdie.gov.ma/wp-content/uploads/2024/01/Loi-103-12.pdf#page=24"],"maCrowd":["AMMC","Loi 15-18 · agréments et publication des circulaires le 31 août 2023","https://www.ammc.ma/fr/crowdfunding/faq"],"maDraft":["Secrétariat général du gouvernement","Avant-projet n° 42.25 relatif aux crypto-actifs","https://www.sgg.gov.ma/portals/0/AvantProjet/274/Avp_Loi_42.25_Fr.PDF"],"maAlert":["Office des Changes, Bank Al-Maghrib et AMMC","Mise en garde conjointe du 5 avril 2022 sur les monnaies virtuelles","https://www.oc.gov.ma/fr/actualites/nouvelle-mise-en-garde-des-autorites-financieres-contre-lutilisation-des-monnaies"],"maMed":["Centre Marocain de Médiation Bancaire","Règlement de médiation","https://cmmb.ma/centre/rglement-de-mdiation/"],"maHub":["Morocco Fintech Center","Présentation et accompagnement des fintech","https://www.mfc.ma/"],"maOecd":["OCDE","Rapport sur les marchés de capitaux en Afrique 2026 — crypto-actifs et stablecoins","https://www.oecd.org/fr/publications/2026/11/africa-capital-markets-report-2026_a5928b5c/full-report/developments-in-crypto-asset-and-stablecoin-markets-in-africa_a5934f7c.html"],"frMica":["Union européenne","MiCA · règlement (UE) 2023/1114 du 31 mai 2023, considérant 22, art. 59 à 63 et 71","https://eur-lex.europa.eu/eli/reg/2023/1114/oj?locale=fr"],"frPay":["ACPR","Établissement de paiement et service d’information sur les comptes","https://acpr.banque-france.fr/fr/professionnels/lacpr-vous-accompagne/banque/creer-ma-societe/mes-procedures/etablissement-de-paiement-et-prestataire-de-service-dinformation-sur-les-comptes"],"frAmf":["AMF","Fin de la transition entre la loi PACTE et MiCA","https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/crypto-actifs-la-fin-de-la-periode-de-transition-entre-la-loi-pacte-et-le-reglement-europeen-mica"],"frProtect":["AMF","Vérification du prestataire et recours en cas de litige","https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/crypto-actifs-bitcoin-etc/investir-en-crypto-monnaies-quel-professionnel-choisir"],"frPilot":["AMF","Régime pilote européen pour les infrastructures de marché DLT","https://www.amf-france.org/fr/actualites-publications/dossiers-thematiques/regime-pilote"],"ngPay":["Central Bank of Nigeria","Supervision des paiements, catégories de licence et textes d’application","https://www.cbn.gov.ng/PaymentsSystem/"],"ngIsa":["SEC Nigeria","Investments and Securities Act 2025","https://sec.gov.ng/documents/1319/Investments_and_Securities_Act_2025_x9rSXtI.pdf"],"ngCoord":["SEC Nigeria","Comité d’incubation et répartition SEC–CBN (26 novembre 2026)","https://sec.gov.ng/for-investors/keep-track-of-circulars/sec-nigeria-constitutes-regulatory-incubation-advisory-committee-to-strengthen-governance-of-digital-asset-innovation/"],"ngArip":["SEC Nigeria","Cadre ARIP pour l’admission des prestataires d’actifs virtuels","https://sec.gov.ng/documents/1294/ARIP-Framework-for-the-Onboarding-of-VASPs_4624.pdf"],"ngDraft":["SEC Nigeria","Projet de règles sur les activités, la conservation et les marchés d’actifs virtuels","https://www.sec.gov.ng/documents/1503/Proposed_Rules_on_Digital_and_Virtual_Asset_Operations_Custody_and_Markets.pdf"],"ngSand":["Central Bank of Nigeria","Regulatory Sandbox — cadre et modalités","https://sandbox.cbn.gov.ng/"],"ngProtect":["Central Bank of Nigeria","Gestion et escalade des réclamations","https://www.cbn.gov.ng/supervision/cpdcomgt.html"],"egLaw":["GAFIMOAN · rapport hébergé par le GAFI","Égypte, suivi de mai 2024, p. 10 · art. 206 et décision 1006/2023","https://www.fatf-gafi.org/content/dam/fatf-gafi/fsrb-fur/Egypt-FUR-MENAFATF-May-2024.pdf.coredownload.pdf#page=10"],"egPay":["Central Bank of Egypt","Agrément des opérateurs et prestataires de paiement, 19 juin 2025","https://www.cbe.org.eg/en/news-publications/news/2025/06/19/08/20/psos-and-psps-licensing-rules"],"egFra":["Financial Regulatory Authority","Journal officiel — loi n° 5/2022 sur la fintech non bancaire","https://www.fra.gov.eg/wp-content/uploads/2022/02/%D9%82%D8%A7%D9%86%D9%88%D9%86-5-%D9%84%D8%B3%D9%86%D8%A9-2022-%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9.pdf"],"egAlert":["Central Bank of Egypt","Mise en garde sur les cryptomonnaies et rappel de la loi n° 194/2020","https://www.cbe.org.eg/en/news-publications/news/2022/09/12/warning-statement"],"egProtect":["Central Bank of Egypt","Procédure de réclamation bancaire","https://www.cbe.org.eg/en/consumer-protection/submit-a-complaint"],"egReport":["Financial Regulatory Authority","Signalement d’activités financières non autorisées","https://fra.gov.eg/en/%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9/"],"egSand":["Central Bank of Egypt","Regulatory Sandbox — essais en environnement réel","https://www.cbe.org.eg/en/financial-technology/regulatory-sandbox"],"wb":["Banque mondiale","Global Findex Database 2025 — données par pays","https://www.worldbank.org/en/publication/globalfindex/download-data"],"wbRaw":["Banque mondiale · DataBank","Archive CSV Global Findex utilisée pour les chiffres","https://databank.worldbank.org/data/download/FINDEX_CSV.zip"],"wbLicense":["Banque mondiale","Catalogue Global Findex — licence CC BY 4.0","https://datacatalog.worldbank.org/search/dataset/0039935/global-financial-inclusion-global-findex-database"],"ngFull":["SEC Nigeria","Enregistrement définitif de trois plateformes, 10 décembre 2026","https://sec.gov.ng/for-investors/keep-track-of-circulars/sec-nigeria-grants-approvals-to-digital-asset-exchanges-and-other-virtual-asset-service-providers/"],"wbBook":["Banque mondiale","The Little Data Book on Financial Inclusion 2025, notes et fiches pays","https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Little-Data-Book-2025-Web.pdf"],"wbMethod":["Banque mondiale","Méthodologie de l’enquête Global Findex 2025","https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Survey-methodology.pdf"]},"criteria":[["Statut juridique","Quels services entrent dans un cadre sectoriel, et où le traitement de la DeFi dépend-il de l’activité ou de l’intermédiation ?"],["Agrément","Quel parcours d’autorisation est documenté pour les activités retenues ?"],["Supervision","Comment les compétences se répartissent-elles entre les autorités ?"],["Crypto-actifs","Quel régime couvre les prestataires, plateformes ou activités sur crypto-actifs ?"],["Protection","Quels mécanismes de recours ou de vérification sont documentés ?"],["Innovation","Quel dispositif permet l’accompagnement ou un essai encadré ?"]],"country":{"MAR":[["Paiements et crowdfunding encadrés","La loi 103-12 couvre notamment les établissements de paiement et la loi 15-18 encadre le financement collaboratif. La qualification d’un service DeFi dépend de l’activité et de sa structure. Le texte dédié aux crypto-actifs repéré est un avant-projet.","Cadres sectoriels",["maBank","maCrowd","maDraft"]],["Agrément selon l’activité","L’article 34 de la loi 103-12 impose un agrément préalable du wali de Bank Al-Maghrib après avis du comité des établissements de crédit. Pour le financement collaboratif, la loi 15-18 répartit les demandes entre Bank Al-Maghrib (prêt et don) et l’AMMC (investissement).","En vigueur",["maBank","maCrowd"]],["Bank Al-Maghrib et AMMC","La répartition des responsabilités s’observe notamment dans le crowdfunding. L’Office des Changes intervient sur la réglementation de change, rappelée dans la mise en garde conjointe sur les monnaies virtuelles.","Compétences sectorielles",["maBank","maCrowd","maAlert"]],["Monnaies virtuelles et avant-projet 42.25","Les autorités marocaines qualifient de non autorisé l’usage des monnaies virtuelles visé par leur communiqué. Le SGG publie le texte 42.25 au stade d’avant-projet. L’OCDE relève en 2026 l’absence de régime spécifique d’agrément des prestataires sur crypto-actifs.","Mise en garde et avant-projet",["maAlert","maDraft","maOecd"]],["Médiation bancaire","Le Centre Marocain de Médiation Bancaire propose une voie de résolution pour les litiges relevant de son périmètre. La loi 15-18 prévoit aussi des règles propres aux plateformes de financement collaboratif.","Recours et règles sectorielles",["maMed","maCrowd"]],["Morocco Fintech Center","Le centre accompagne les fintechs. La source retenue documente une offre d’accompagnement. L’existence d’un régime d’expérimentation équivalent à celui de la CBE reste à établir pour ce périmètre.","Accompagnement documenté",["maHub"]]],"FRA":[["Paiements et MiCA","Le considérant 22 de MiCA écarte en principe les services entièrement décentralisés sans intermédiaire. Une entreprise qui fournit ou contrôle un service partiellement décentralisé peut relever du règlement. Les services de paiement suivent leurs propres règles.","Cadres France et UE",["frPay","frMica"]],["ACPR pour les paiements, parcours MiCA pour les crypto-actifs","L’ACPR traite les demandes des établissements de paiement. Pour les crypto-actifs, les articles 59 à 63 de MiCA prévoient un agrément ou, pour certaines entités financières déjà habilitées, une notification préalable dans les limites de leur statut.","En vigueur",["frPay","frMica","frAmf"]],["ACPR et AMF","L’ACPR intervient dans les paiements. L’AMF joue un rôle dans l’autorisation et le contrôle des prestataires de services sur crypto-actifs en France dans le cadre européen.","Compétences sectorielles",["frPay","frAmf"]],["MiCA après la transition PSAN","Le régime européen encadre les prestataires et distingue notamment les jetons se référant à des actifs et les jetons de monnaie électronique. La transition du régime national s’est achevée le 1er juillet 2026 selon l’AMF.","En vigueur",["frMica","frAmf"]],["Liste et médiation","L’AMF explique comment vérifier le statut d’un prestataire et quand son médiateur peut être saisi. L’article 71 de MiCA encadre le traitement des réclamations par les prestataires.","Recours et obligations",["frMica","frProtect"]],["Régime pilote DLT","Le dispositif de l’UE permet des expérimentations ciblées pour des infrastructures de marché traitant des instruments financiers sur registres distribués. Son périmètre est celui des infrastructures et instruments visés.","Expérimentation ciblée",["frPilot"]]],"NGA":[["Paiements et investissement selon la fonction","Le CBN publie les cadres et catégories des services de paiement. L’ISA 2025 et les textes SEC encadrent les activités d’investissement concernées. Pour un service DeFi, les fonctions et responsabilités observables sont déterminantes pour l’analyse.","Cadres sectoriels",["ngPay","ngIsa","ngCoord"]],["Licences de paiement et parcours SEC","Le CBN distingue plusieurs catégories de prestataires de paiement. L’ARIP organise l’admission et l’incubation de prestataires d’actifs virtuels et d’investissement numérique dans le périmètre de la SEC. La SEC distingue cette étape de l’enregistrement définitif.","Licence et incubation",["ngPay","ngArip","ngIsa","ngFull"]],["CBN et SEC","Le CBN supervise les paiements. La SEC encadre les activités sur titres et marchés de capitaux. En novembre 2026, la SEC décrit une coordination avec le CBN pour certaines activités sur actifs virtuels non assimilées à des titres.","Coordination documentée",["ngPay","ngCoord"]],["Trois plateformes enregistrées le 10 décembre 2026","La SEC a annoncé l’enregistrement définitif de Quidax Technologies, Luno FinTech Nigeria et BC Access (Nigeria). L’ISA 2025 fonde sa compétence sur les activités concernées. La SEC décrit une coordination avec la CBN pour les usages de paiement. Le document Proposed Rules est cité comme projet.","Décisions, loi et projet",["ngFull","ngIsa","ngCoord","ngDraft"]],["Réclamations et escalade CBN","Le CBN demande de saisir d’abord l’établissement financier et documente une procédure d’escalade vers son service de protection des consommateurs en cas de non-résolution selon les modalités applicables.","Recours sectoriel",["ngProtect"]],["Sandbox CBN et incubation SEC","Le CBN documente une admission, un essai et une sortie encadrés. L’ARIP de la SEC est un parcours distinct, centré sur des fournisseurs d’actifs virtuels et d’investissement numérique.","Expérimentation et incubation",["ngSand","ngArip","ngCoord"]]],"EGY":[["Banque et fintech non bancaire","La loi 194/2020 gouverne la banque et le cadre des paiements. La loi 5/2022 traite spécifiquement de l’usage de la fintech dans les activités financières non bancaires.","Cadres sectoriels",["egPay","egFra"]],["Agrément CBE et compétence FRA","Les règles de la CBE de juin 2025 prévoient notamment des exigences de capital et de garanties pour les établissements de paiement, avec des conditions propres aux acteurs étrangers. La FRA encadre les activités financières non bancaires visées par la loi 5/2022.","En vigueur",["egPay","egFra"]],["CBE et FRA","La banque centrale encadre les paiements. La FRA encadre les activités financières non bancaires utilisant la fintech dans le champ de la loi 5/2022.","Compétences sectorielles",["egPay","egFra"]],["Interdiction de fait","Selon l’OCDE, aucune autorisation spéciale n’avait été délivrée en septembre 2026. L’article 206 de la loi 194/2020 subordonne les activités visées à une autorisation du conseil de la CBE. Le GAFIMOAN documente la décision restrictive 1006/2023.","Interdiction de fait documentée en septembre 2026",["egLaw","egAlert","maOecd"]],["Réclamation bancaire et signalement FRA","La CBE décrit le parcours de réclamation auprès de la banque puis, sous conditions, de la CBE. La FRA offre des canaux de signalement des activités financières exercées par des acteurs sans licence.","Recours sectoriels",["egProtect","egReport"]],["Sandbox de la banque centrale","La CBE documente des essais d’innovations en environnement réel sous supervision et sur candidature. La loi 5/2022 prévoit aussi un dispositif pour la fintech non bancaire.","Expérimentation encadrée",["egSand","egFra"]]]},"cases":[["Portefeuille de paiement","Quelles démarches prévoir pour proposer un compte de paiement ou exécuter des paiements ?",1,["Vérifier auprès de Bank Al-Maghrib si le service relève du régime des établissements de paiement.","Consulter les conditions d’agrément des établissements de paiement auprès de l’ACPR.","Identifier la licence correspondant au service proposé, notamment les règles de la CBN sur le mobile money.","Vérifier les conditions d’agrément fixées par la CBE pour les prestataires de services de paiement."]],["Plateforme d’échange crypto","Quelles sources examiner pour un opérateur qui fournit un service d’échange à des clients ?",3,["Tenir compte de la position restrictive des autorités. Le texte 42.25 est présenté par le SGG comme avant-projet.","Vérifier le service fourni et la voie applicable sous MiCA, agrément ou notification selon le statut.","Contrôler l’enregistrement auprès de la SEC. Une admission à l’incubation ne suffit pas à prouver un enregistrement définitif.","La loi prévoit une autorisation spéciale. En septembre 2026, l’OCDE relevait une interdiction de fait et aucune autorisation délivrée."]],["Protocole automatisé","Quels faits rechercher lorsque la fourniture d’un service repose sur un protocole automatisé ?",0,["Décrire l’interface, la gouvernance et les personnes responsables. Examiner les activités sous-jacentes et le périmètre de l’avant-projet.","Examiner le considérant 22 de MiCA et l’intervention effective d’un intermédiaire.","Identifier les activités d’investissement ou de paiement et les personnes qui exercent ou contrôlent le service.","Identifier les fonctions de paiement, d’investissement et les activités relatives aux crypto-actifs en cause."]]],"recs":[["01","Publier une carte des parcours d’autorisation","Court terme","Le partage marocain des compétences varie déjà selon l’activité. Pour un service hybride, présenter dans un même guide l’autorité d’entrée, les pièces attendues, les règles de réorientation et le statut des demandes.","Bank Al-Maghrib, AMMC, Office des Changes selon le dossier.","Part des dossiers correctement orientés dès le premier contact, sur l’ensemble des demandes reçues.",["maCrowd","ngCoord","frPay"]],["02","Tester des cas d’usage sous supervision","Moyen terme","Proposer une cohorte limitée via l’écosystème du MFC, avec un mandat des autorités, des plafonds d’exposition, le consentement des participants, un protocole d’incident et des critères de sortie. Prioriser des cas de paiement à faible exposition.","Bank Al-Maghrib, AMMC selon le périmètre, avec le MFC.","Nombre de tests achevés avec un bilan publié, et part des tests clôturés selon le protocole prévu.",["maHub","egSand","ngSand"]],["03","Rendre vérifiables les autorisations et les recours","En parallèle","Étendre la logique des listes sectorielles à un parcours de vérification lisible par le public. Publier le statut, le périmètre d’activité et le lien de réclamation. Inclure les futurs agréments crypto sous réserve de l’entrée en vigueur d’un cadre.","Bank Al-Maghrib et AMMC, en lien avec les dispositifs de médiation.","Part des entrées du registre avec périmètre et lien de recours renseignés. Suivre aussi le délai médian d’orientation.",["maCrowd","maMed","frProtect","egProtect"]],["04","Clarifier la responsabilité pour les services crypto et DeFi","Selon le calendrier législatif","À partir du travail législatif marocain, publier des exemples portant sur la garde, l’échange, l’interface et le contrôle effectif. Préciser les règles de protection du client, de conservation et de traitement des incidents pour les acteurs entrant dans le périmètre retenu.","Autorités concernées par le texte définitif et ses mesures d’application.","Part des cas types traités par les orientations publiées, sur une liste de cas définie à l’avance.",["maDraft","frMica","ngCoord"]]],"findex":{"years":[2011,2014,2017,2021,2024],"values":{"MAR":{"2011":{"account":null,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":null,"men":null,"internet":null,"phone":null,"gender":null},"2014":{"account":null,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":null,"men":null,"internet":null,"phone":null,"gender":null},"2017":{"account":null,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":null,"men":null,"internet":null,"phone":null,"gender":null},"2021":{"account":44.3728342386603,"digital":30.3017411414985,"pay":19.1118649600115,"merchant":9.99343038551777,"mobile":6.27197229781526,"enabled":null,"inactive":7.85309644071797,"women":32.7023454022166,"men":55.9659124959695,"internet":null,"phone":null,"gender":23.263567093752897},"2024":{"account":44.3863291468524,"digital":31.9918303462495,"pay":10.7893381286942,"merchant":9.58445531780257,"mobile":5.87569734038546,"enabled":16.599607801774,"inactive":4.81114284027372,"women":34.6828902547469,"men":54.6311625939388,"internet":64.7695722665642,"phone":67.0429330527204,"gender":19.948272339191895}},"FRA":{"2011":{"account":96.9838847229744,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":96.5725621402153,"men":97.4892221314804,"internet":null,"phone":null,"gender":0.9166599912651066},"2014":{"account":96.5827529151672,"digital":92.5287667762787,"pay":90.0071037203307,"merchant":null,"mobile":null,"enabled":null,"inactive":2.09476561679693,"women":95.4665817555291,"men":97.7879168439001,"internet":null,"phone":null,"gender":2.3213350883710007},"2017":{"account":94.0040460235024,"digital":92.1905389901655,"pay":89.5193424408041,"merchant":null,"mobile":null,"enabled":null,"inactive":0.866698830010113,"women":91.287130003363,"men":96.9788266384346,"internet":null,"phone":null,"gender":5.691696635071594},"2021":{"account":99.244295476517,"digital":98.4479399827727,"pay":98.0375316082808,"merchant":null,"mobile":null,"enabled":null,"inactive":0.53742551421044,"women":100.0,"men":98.4230468477367,"internet":null,"phone":null,"gender":-1.5769531522633002},"2024":{"account":99.1902372350206,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":99.848494933374,"men":98.4892614438192,"internet":96.4147767878262,"phone":82.6372475193677,"gender":-1.3592334895547964}},"NGA":{"2011":{"account":29.6675376842052,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":25.9904013803634,"men":33.2768925034846,"internet":null,"phone":null,"gender":7.286491123121202},"2014":{"account":44.4419846566021,"digital":37.0215707963627,"pay":29.171377885991,"merchant":null,"mobile":2.29496131266427,"enabled":null,"inactive":3.84671757786066,"women":34.0223963700315,"men":54.3624813953471,"internet":null,"phone":null,"gender":20.340085025315602},"2017":{"account":39.6668586884669,"digital":29.6604241624105,"pay":23.7239677932211,"merchant":null,"mobile":5.60616521266374,"enabled":null,"inactive":4.14729085881538,"women":27.2766783028412,"men":51.4073357721221,"internet":null,"phone":null,"gender":24.1306574692809},"2021":{"account":45.3166327186278,"digital":33.7399424056372,"pay":29.4027398572603,"merchant":9.10272426820864,"mobile":8.65020918017385,"enabled":null,"inactive":4.2146932659437,"women":34.9640811024201,"men":55.4526241322263,"internet":null,"phone":null,"gender":20.488543029806195},"2024":{"account":63.2613514491542,"digital":54.4771426679894,"pay":43.8709167829283,"merchant":28.3892823105175,"mobile":32.7907521346508,"enabled":53.1441194266677,"inactive":1.39707726500027,"women":52.2155914465012,"men":74.302879584059,"internet":37.7388634845639,"phone":33.6763762421281,"gender":22.0872881375578}},"EGY":{"2011":{"account":9.71998059496632,"digital":null,"pay":null,"merchant":null,"mobile":null,"enabled":null,"inactive":null,"women":null,"men":null,"internet":null,"phone":null,"gender":null},"2014":{"account":14.1267970490146,"digital":8.12197966633068,"pay":5.3599895253154,"merchant":null,"mobile":1.14494419851874,"enabled":null,"inactive":1.79302289447597,"women":9.30748469442183,"men":18.7618635500507,"internet":null,"phone":null,"gender":9.454378855628867},"2017":{"account":32.7843607129398,"digital":22.8320485696311,"pay":5.87902773881168,"merchant":null,"mobile":1.79201627915592,"enabled":null,"inactive":3.92427950662113,"women":26.9944190972304,"men":38.653475362692,"internet":null,"phone":null,"gender":11.6590562654616},"2021":{"account":27.4440057212001,"digital":20.1970288405593,"pay":7.84433091334558,"merchant":3.51299274303223,"mobile":2.91543797514098,"enabled":null,"inactive":3.03636780671661,"women":24.1973567007988,"men":30.5711210140941,"internet":null,"phone":null,"gender":6.3737643132953},"2024":{"account":43.1134368034247,"digital":36.3274534281143,"pay":19.0980284948948,"merchant":5.23151161220924,"mobile":15.6072041150034,"enabled":28.2377388335853,"inactive":0.985951142693028,"women":40.2142182329493,"men":45.9509692862618,"internet":54.8845818441187,"phone":55.6742104835523,"gender":5.736751053312503}}},"metrics":{"account":["Détention d’un compte","Adultes de 15 ans ou plus déclarant un compte individuel ou joint auprès d’une institution financière ou un usage personnel du mobile money dans les douze derniers mois.","%"],"digital":["Paiement numérique émis ou reçu","Adultes de 15 ans ou plus ayant fait ou reçu au moins un paiement numérique au cours des 12 derniers mois.","%"],"pay":["Paiement numérique émis","Adultes de 15 ans ou plus ayant fait au moins un paiement numérique au cours des 12 derniers mois.","%"],"merchant":["Paiement numérique chez un commerçant","Adultes de 15 ans ou plus ayant payé un achat en magasin ou en ligne par carte ou téléphone au cours des 12 derniers mois.","%"],"mobile":["Compte de mobile money","Adultes de 15 ans ou plus ayant personnellement utilisé un service de mobile money au cours des 12 derniers mois.","%"],"enabled":["Compte utilisable numériquement","Adultes de 15 ans ou plus déclarant un compte de mobile money ou un compte auprès d’une institution financière qui permet des paiements par carte ou téléphone.","%"],"inactive":["Détention d’un compte inactif","Adultes de 15 ans ou plus détenant un compte sans dépôt, retrait ni paiement numérique émis ou reçu dans l’année, rapportés à tous les adultes.","%"],"women":["Détention d’un compte · femmes","Taux de détention d’un compte parmi les femmes de 15 ans ou plus.","%"],"men":["Détention d’un compte · hommes","Taux de détention d’un compte parmi les hommes de 15 ans ou plus.","%"],"gender":["Écart de détention · hommes − femmes","Taux des hommes moins taux des femmes pour le même pays et la même année. Un résultat négatif indique un taux plus élevé chez les femmes.","pts"],"internet":["Utilisation d’Internet","Adultes de 15 ans ou plus ayant utilisé Internet au cours des trois derniers mois.","%"],"phone":["Smartphone comme téléphone principal","Adultes de 15 ans ou plus dont le téléphone mobile principal est un smartphone, rapportés à l’ensemble des adultes.","%"]},"raw":"Country Name,Country Code,Indicator Name,Indicator Code,2011,2014,2017,2021,2022,2024\r\n\"Egypt, Arab Rep.\",EGY,Account  (% age 15+),account.t.d,9.71998059496632,14.1267970490146,32.7843607129398,27.4440057212001,,43.1134368034247\r\n\"Egypt, Arab Rep.\",EGY,\"Account, women (% age 15+)\",account.t.d.1,,9.30748469442183,26.9944190972304,24.1973567007988,,40.2142182329493\r\n\"Egypt, Arab Rep.\",EGY,\"Account, men (% age 15+)\",account.t.d.2,,18.7618635500507,38.653475362692,30.5711210140941,,45.9509692862618\r\n\"Egypt, Arab Rep.\",EGY,Main mobile phone is a smartphone  (% age 15+),con9a,,,,,,55.6742104835523\r\n\"Egypt, Arab Rep.\",EGY,Digitally enabled account  (% age 15+),dig.acc,,,,,,28.2377388335853\r\n\"Egypt, Arab Rep.\",EGY,Made or received a digital payment  (% age 15+),g20.any,,8.12197966633068,22.8320485696311,20.1970288405593,,36.3274534281143\r\n\"Egypt, Arab Rep.\",EGY,Made a digital payment  (% age 15+),g20.made,,5.3599895253154,5.87902773881168,7.84433091334558,,19.0980284948948\r\n\"Egypt, Arab Rep.\",EGY,Has an inactive account  (% age 15+),inactive.t.d,,1.79302289447597,3.92427950662113,3.03636780671661,,0.985951142693028\r\n\"Egypt, Arab Rep.\",EGY,Used the internet in the past three months  (% age 15+),internet,,,,,,54.8845818441187\r\n\"Egypt, Arab Rep.\",EGY,Made a digital merchant payment  (% age 15+),merchant.pay,,,,3.51299274303223,,5.23151161220924\r\n\"Egypt, Arab Rep.\",EGY,Mobile money account  (% age 15+),mobileaccount.t.d,,1.14494419851874,1.79201627915592,2.91543797514098,,15.6072041150034\r\nFrance,FRA,Account  (% age 15+),account.t.d,96.9838847229744,96.5827529151672,94.0040460235024,99.244295476517,,99.1902372350206\r\nFrance,FRA,\"Account, women (% age 15+)\",account.t.d.1,96.5725621402153,95.4665817555291,91.287130003363,100,,99.848494933374\r\nFrance,FRA,\"Account, men (% age 15+)\",account.t.d.2,97.4892221314804,97.7879168439001,96.9788266384346,98.4230468477367,,98.4892614438192\r\nFrance,FRA,Main mobile phone is a smartphone  (% age 15+),con9a,,,,,,82.6372475193677\r\nFrance,FRA,Digitally enabled account  (% age 15+),dig.acc,,,,,,\r\nFrance,FRA,Made or received a digital payment  (% age 15+),g20.any,,92.5287667762787,92.1905389901655,98.4479399827727,,\r\nFrance,FRA,Made a digital payment  (% age 15+),g20.made,,90.0071037203307,89.5193424408041,98.0375316082808,,\r\nFrance,FRA,Has an inactive account  (% age 15+),inactive.t.d,,2.09476561679693,0.866698830010113,0.53742551421044,,\r\nFrance,FRA,Used the internet in the past three months  (% age 15+),internet,,,,,,96.4147767878262\r\nFrance,FRA,Made a digital merchant payment  (% age 15+),merchant.pay,,,,,,\r\nFrance,FRA,Mobile money account  (% age 15+),mobileaccount.t.d,,,,,,\r\nMorocco,MAR,Account  (% age 15+),account.t.d,,,,44.3728342386603,,44.3863291468524\r\nMorocco,MAR,\"Account, women (% age 15+)\",account.t.d.1,,,,32.7023454022166,,34.6828902547469\r\nMorocco,MAR,\"Account, men (% age 15+)\",account.t.d.2,,,,55.9659124959695,,54.6311625939388\r\nMorocco,MAR,Main mobile phone is a smartphone  (% age 15+),con9a,,,,,,67.0429330527204\r\nMorocco,MAR,Digitally enabled account  (% age 15+),dig.acc,,,,,,16.599607801774\r\nMorocco,MAR,Made or received a digital payment  (% age 15+),g20.any,,,,30.3017411414985,,31.9918303462495\r\nMorocco,MAR,Made a digital payment  (% age 15+),g20.made,,,,19.1118649600115,,10.7893381286942\r\nMorocco,MAR,Has an inactive account  (% age 15+),inactive.t.d,,,,7.85309644071797,,4.81114284027372\r\nMorocco,MAR,Used the internet in the past three months  (% age 15+),internet,,,,,,64.7695722665642\r\nMorocco,MAR,Made a digital merchant payment  (% age 15+),merchant.pay,,,,9.99343038551777,,9.58445531780257\r\nMorocco,MAR,Mobile money account  (% age 15+),mobileaccount.t.d,,,,6.27197229781526,,5.87569734038546\r\nNigeria,NGA,Account  (% age 15+),account.t.d,29.6675376842052,44.4419846566021,39.6668586884669,45.3166327186278,,63.2613514491542\r\nNigeria,NGA,\"Account, women (% age 15+)\",account.t.d.1,25.9904013803634,34.0223963700315,27.2766783028412,34.9640811024201,,52.2155914465012\r\nNigeria,NGA,\"Account, men (% age 15+)\",account.t.d.2,33.2768925034846,54.3624813953471,51.4073357721221,55.4526241322263,,74.302879584059\r\nNigeria,NGA,Main mobile phone is a smartphone  (% age 15+),con9a,,,,,,33.6763762421281\r\nNigeria,NGA,Digitally enabled account  (% age 15+),dig.acc,,,,,,53.1441194266677\r\nNigeria,NGA,Made or received a digital payment  (% age 15+),g20.any,,37.0215707963627,29.6604241624105,33.7399424056372,,54.4771426679894\r\nNigeria,NGA,Made a digital payment  (% age 15+),g20.made,,29.171377885991,23.7239677932211,29.4027398572603,,43.8709167829283\r\nNigeria,NGA,Has an inactive account  (% age 15+),inactive.t.d,,3.84671757786066,4.14729085881538,4.2146932659437,,1.39707726500027\r\nNigeria,NGA,Used the internet in the past three months  (% age 15+),internet,,,,,,37.7388634845639\r\nNigeria,NGA,Made a digital merchant payment  (% age 15+),merchant.pay,,,,9.10272426820864,,28.3892823105175\r\nNigeria,NGA,Mobile money account  (% age 15+),mobileaccount.t.d,,2.29496131266427,5.60616521266374,8.65020918017385,,32.7907521346508\r\n","insights":{"account":{"2024":"Au Maroc, les deux estimations s’arrondissent à 44,4 % en 2021 et 2024. Sur la même période, le Nigéria passe de 45,3 % à 63,3 %, soit 17,9 points de hausse estimée."},"digital":{"2024":"Les valeurs sont de 32,0 % au Maroc, 36,3 % en Égypte et 54,5 % au Nigéria. La valeur française 2024 est absente de la série."},"merchant":{"2024":"Entre 2021 et 2024, le recours au paiement marchand numérique reste proche de 9,6 % au Maroc. Au Nigéria, il passe de 9,1 % à 28,4 %."},"enabled":{"2024":"Au Maroc, 16,6 % des adultes déclarent un compte utilisable numériquement, contre 28,2 % en Égypte et 53,1 % au Nigéria. La série ne donne pas de valeur française."},"gender":{"2024":"L’écart hommes − femmes est de 19,9 points au Maroc, contre 22,1 au Nigéria et 5,7 en Égypte. Les écarts sont des estimations descriptives."},"phone":{"2024":"Le smartphone principal est plus répandu au Maroc (67,0 %) qu’au Nigéria (33,7 %). En revanche, le paiement numérique émis ou reçu est plus fréquent au Nigéria. Les deux indicateurs sont des agrégats nationaux."}},"provenance":"Banque mondiale, Global Findex 2025, archive DataBank FINDEX_CSV.zip, consultée le 13 décembre 2026. L’extrait contient 44 lignes originales et conserve les colonnes d’années de l’archive. L’écart hommes − femmes est calculé à partir de deux séries."},"map":{"Tanzania":[[[33.904,-0.95],[34.073,-1.06],[37.699,-3.097],[37.767,-3.677],[39.202,-4.677],[38.741,-5.909],[38.8,-6.476],[39.44,-6.84],[39.47,-7.1],[39.195,-7.704],[39.252,-8.008],[39.187,-8.486],[39.536,-9.112],[39.95,-10.098],[40.317,-10.317],[40.317,-10.317],[39.521,-10.897],[38.428,-11.285],[37.828,-11.269],[37.471,-11.569],[36.775,-11.595],[36.514,-11.721],[35.312,-11.439],[34.56,-11.52],[34.28,-10.16],[33.941,-9.694],[33.74,-9.417],[32.759,-9.231],[32.192,-8.93],[31.556,-8.762],[31.158,-8.595],[30.74,-8.34],[30.74,-8.34],[30.2,-7.08],[29.62,-6.52],[29.42,-5.94],[29.52,-5.42],[29.34,-4.5],[29.754,-4.452],[30.116,-4.09],[30.506,-3.569],[30.752,-3.359],[30.743,-3.034],[30.528,-2.808],[30.47,-2.414],[30.47,-2.414],[30.758,-2.287],[30.816,-1.699],[30.419,-1.135],[30.77,-1.015],[31.866,-1.027],[33.904,-0.95]]],"W. Sahara":[[[-8.666,27.656],[-8.665,27.589],[-8.684,27.396],[-8.687,25.881],[-11.969,25.933],[-11.937,23.375],[-12.874,23.285],[-13.119,22.771],[-12.929,21.327],[-16.845,21.333],[-17.063,21.0],[-17.02,21.422],[-17.003,21.421],[-14.751,21.501],[-14.631,21.861],[-14.221,22.31],[-13.891,23.691],[-12.501,24.77],[-12.031,26.031],[-11.718,26.104],[-11.393,26.883],[-10.551,26.991],[-10.189,26.861],[-9.735,26.861],[-9.413,27.088],[-8.795,27.121],[-8.818,27.656],[-8.666,27.656]]],"Dem. Rep. Congo":[[[29.34,-4.5],[29.52,-5.42],[29.42,-5.94],[29.62,-6.52],[30.2,-7.08],[30.74,-8.34],[30.74,-8.34],[30.346,-8.238],[29.003,-8.407],[28.735,-8.527],[28.45,-9.165],[28.674,-9.606],[28.496,-10.79],[28.372,-11.794],[28.642,-11.972],[29.342,-12.361],[29.616,-12.179],[29.7,-13.257],[28.934,-13.249],[28.524,-12.699],[28.155,-12.272],[27.389,-12.133],[27.164,-11.609],[26.553,-11.924],[25.752,-11.785],[25.418,-11.331],[24.783,-11.239],[24.315,-11.263],[24.257,-10.952],[23.912,-10.927],[23.457,-10.868],[22.837,-11.018],[22.403,-10.993],[22.155,-11.085],[22.209,-9.895],[21.875,-9.524],[21.802,-8.909],[21.949,-8.306],[21.746,-7.92],[21.728,-7.291],[20.515,-7.3],[20.602,-6.939],[20.092,-6.943],[20.038,-7.116],[19.418,-7.155],[19.167,-7.738],[19.017,-7.988],[18.464,-7.847],[18.134,-7.988],[17.473,-8.069],[17.09,-7.546],[16.86,-7.222],[16.573,-6.623],[16.327,-5.877],[13.376,-5.864],[13.025,-5.984],[12.735,-5.966],[12.322,-6.1],[12.182,-5.79],[12.437,-5.684],[12.468,-5.248],[12.632,-4.991],[12.996,-4.781],[13.258,-4.883],[13.6,-4.5],[14.145,-4.51],[14.209,-4.793],[14.583,-4.97],[15.171,-4.344],[15.754,-3.855],[16.006,-3.535],[15.973,-2.712],[16.407,-1.741],[16.865,-1.226],[17.524,-0.744],[17.639,-0.425],[17.664,-0.058],[17.827,0.289],[17.774,0.856],[17.899,1.742],[18.094,2.366],[18.394,2.9],[18.453,3.504],[18.543,4.202],[18.932,4.71],[19.468,5.032],[20.291,4.692],[20.928,4.323],[21.659,4.224],[22.405,4.029],[22.704,4.633],[22.841,4.71],[23.297,4.61],[24.411,5.109],[24.805,4.897],[25.129,4.927],[25.279,5.17],[25.65,5.256],[26.403,5.151],[27.044,5.128],[27.374,5.234],[27.98,4.408],[28.429,4.287],[28.697,4.455],[29.159,4.389],[29.716,4.601],[29.954,4.174],[30.834,3.509],[30.834,3.509],[30.773,2.34],[31.174,2.204],[30.853,1.849],[30.469,1.584],[30.086,1.062],[29.876,0.597],[29.82,-0.205],[29.588,-0.587],[29.579,-1.341],[29.292,-1.62],[29.255,-2.215],[29.117,-2.292],[29.025,-2.839],[29.276,-3.294],[29.34,-4.5]]],"Somalia":[[[41.585,-1.683],[40.993,-0.858],[40.981,2.785],[41.855,3.919],[42.129,4.234],[42.77,4.253],[43.661,4.958],[44.964,5.002],[47.789,8.003],[48.487,8.838],[48.938,9.452],[48.938,9.974],[48.938,10.982],[48.942,11.394],[48.948,11.411],[48.948,11.411],[49.268,11.43],[49.729,11.579],[50.259,11.68],[50.732,12.022],[51.111,12.025],[51.134,11.748],[51.042,11.167],[51.045,10.641],[50.834,10.28],[50.552,9.199],[50.071,8.082],[49.453,6.805],[48.595,5.339],[47.741,4.219],[46.565,2.855],[45.564,2.046],[44.068,1.053],[43.136,0.292],[42.042,-0.919],[41.811,-1.446],[41.585,-1.683]]],"Kenya":[[[39.202,-4.677],[37.767,-3.677],[37.699,-3.097],[34.073,-1.06],[33.904,-0.95],[33.894,0.11],[34.18,0.515],[34.672,1.177],[35.036,1.906],[34.596,3.054],[34.479,3.556],[34.005,4.25],[34.62,4.847],[35.298,5.506],[35.817,5.338],[35.817,4.777],[36.159,4.448],[36.855,4.448],[38.121,3.599],[38.437,3.589],[38.671,3.616],[38.893,3.501],[39.559,3.422],[39.855,3.839],[40.768,4.257],[41.172,3.919],[41.855,3.919],[40.981,2.785],[40.993,-0.858],[41.585,-1.683],[40.885,-2.083],[40.638,-2.5],[40.263,-2.573],[40.121,-3.278],[39.8,-3.681],[39.605,-4.347],[39.202,-4.677]]],"Sudan":[[[24.567,8.229],[23.806,8.666],[23.459,8.954],[23.395,9.265],[23.557,9.681],[23.554,10.089],[22.978,10.714],[22.864,11.142],[22.876,11.385],[22.509,11.679],[22.498,12.26],[22.288,12.646],[21.937,12.588],[22.038,12.955],[22.297,13.372],[22.183,13.786],[22.512,14.093],[22.304,14.327],[22.568,14.944],[23.025,15.681],[23.887,15.611],[23.838,19.58],[23.85,20.0],[25.0,20.003],[25.0,22.0],[29.02,22.0],[32.9,22.0],[36.866,22.0],[37.189,21.019],[36.969,20.837],[37.115,19.808],[37.482,18.614],[37.863,18.368],[38.41,17.998],[37.904,17.428],[37.167,17.263],[36.853,16.957],[36.754,16.292],[36.323,14.822],[36.43,14.422],[36.27,13.563],[35.864,12.578],[35.26,12.083],[34.832,11.319],[34.731,10.91],[34.257,10.63],[33.962,9.584],[33.975,8.685],[33.963,9.464],[33.825,9.484],[33.842,9.982],[33.722,10.325],[33.207,10.72],[33.087,11.441],[33.207,12.179],[32.743,12.248],[32.675,12.025],[32.074,11.973],[32.314,11.681],[32.4,11.081],[31.851,10.531],[31.353,9.81],[30.838,9.707],[29.997,10.291],[29.619,10.085],[29.516,9.793],[29.001,9.604],[28.967,9.398],[27.971,9.398],[27.834,9.604],[27.113,9.639],[26.752,9.467],[26.477,9.553],[25.962,10.136],[25.791,10.411],[25.07,10.274],[24.795,9.81],[24.537,8.918],[24.194,8.729],[23.887,8.62],[24.567,8.229]]],"Chad":[[[23.838,19.58],[23.887,15.611],[23.025,15.681],[22.568,14.944],[22.304,14.327],[22.512,14.093],[22.183,13.786],[22.297,13.372],[22.038,12.955],[21.937,12.588],[22.288,12.646],[22.498,12.26],[22.509,11.679],[22.876,11.385],[22.864,11.142],[22.231,10.972],[21.724,10.567],[21.001,9.476],[20.06,9.013],[19.094,9.075],[18.812,8.983],[18.911,8.631],[18.39,8.281],[17.965,7.891],[16.706,7.508],[16.456,7.735],[16.291,7.754],[16.106,7.497],[15.279,7.422],[15.436,7.693],[15.121,8.382],[14.98,8.796],[14.544,8.966],[13.954,9.549],[14.171,10.021],[14.627,9.921],[14.909,9.992],[15.468,9.982],[14.924,10.891],[14.96,11.556],[14.893,12.219],[14.496,12.859],[14.596,13.33],[13.954,13.353],[13.957,13.997],[13.54,14.367],[13.972,15.684],[15.248,16.627],[15.3,17.928],[15.686,19.957],[15.903,20.388],[15.487,20.73],[15.471,21.048],[15.097,21.309],[14.851,22.863],[15.861,23.41],[19.849,21.495],[23.838,19.58]]],"Russia":[[[48.645,45.806],[47.676,45.641],[46.682,44.609],[47.591,43.66],[47.493,42.987],[48.584,41.809],[48.584,41.809],[47.987,41.406],[47.816,41.151],[47.373,41.22],[46.686,41.827],[46.405,41.861],[45.776,42.092],[45.47,42.503],[44.538,42.712],[43.931,42.555],[43.756,42.741],[42.394,43.22],[40.922,43.382],[40.077,43.553],[39.955,43.435],[38.68,44.28],[37.539,44.657],[36.675,45.245],[37.403,45.405],[38.233,46.241],[37.674,46.637],[39.148,47.045],[39.121,47.263],[38.224,47.102],[38.255,47.546],[38.771,47.826],[39.738,47.899],[39.896,48.232],[39.675,48.784],[40.081,49.307],[40.069,49.601],[38.595,49.926],[38.011,49.916],[37.393,50.384],[36.626,50.226],[35.356,50.577],[35.378,50.774],[35.022,51.208],[34.225,51.256],[34.142,51.566],[34.392,51.769],[33.753,52.335],[32.716,52.238],[32.412,52.289],[32.159,52.061],[31.786,52.102],[31.786,52.102],[31.54,52.742],[31.305,53.074],[31.498,53.167],[32.305,53.133],[32.694,53.351],[32.406,53.618],[31.731,53.794],[31.791,53.975],[31.384,54.157],[30.758,54.812],[30.972,55.082],[30.874,55.551],[29.896,55.789],[29.372,55.67],[29.23,55.918],[28.177,56.169],[27.855,56.759],[27.77,57.244],[27.288,57.475],[27.717,57.792],[27.42,58.725],[28.132,59.301],[27.981,59.475],[27.981,59.475],[29.118,60.028],[28.07,60.504],[28.07,60.504],[30.211,61.78],[31.14,62.358],[31.516,62.868],[30.036,63.553],[30.445,64.204],[29.544,64.949],[30.218,65.806],[29.055,66.944],[29.977,67.698],[28.446,68.365],[28.592,69.065],[29.4,69.157],[31.101,69.558],[31.101,69.558],[32.133,69.906],[33.775,69.301],[36.514,69.063],[40.292,67.932],[41.06,67.457],[41.126,66.792],[40.016,66.266],[38.383,66.0],[33.919,66.76],[33.184,66.633],[34.815,65.9],[34.879,65.436],[34.944,64.414],[36.231,64.109],[37.013,63.85],[37.142,64.335],[36.54,64.764],[37.176,65.143],[39.593,64.521],[40.436,64.764],[39.763,65.497],[42.093,66.476],[43.016,66.419],[43.95,66.069],[44.532,66.756],[43.698,67.352],[44.188,67.951],[43.453,68.571],[46.25,68.25],[46.821,67.69],[45.555,67.567],[45.562,67.01],[46.349,66.668],[47.894,66.885],[48.139,67.522],[50.228,67.999],[53.717,68.857],[54.472,68.808],[53.486,68.201],[54.726,68.097],[55.443,68.439],[57.317,68.466],[58.802,68.881],[59.941,68.278],[61.078,68.941],[60.03,69.52],[60.55,69.85],[63.504,69.547],[64.888,69.235],[68.512,68.092],[69.181,68.616],[68.164,69.144],[68.135,69.356],[66.93,69.455],[67.26,69.929],[66.725,70.709],[66.695,71.029],[68.54,71.935],[69.196,72.843],[69.94,73.04],[72.588,72.776],[72.796,72.22],[71.848,71.409],[72.47,71.09],[72.792,70.391],[72.565,69.021],[73.668,68.408],[73.239,67.74],[71.28,66.32],[72.423,66.173],[72.821,66.533],[73.921,66.789],[74.187,67.284],[75.052,67.76],[74.469,68.329],[74.936,68.989],[73.842,69.071],[73.602,69.628],[74.4,70.632],[73.101,71.447],[74.891,72.121],[74.659,72.832],[75.158,72.855],[75.684,72.301],[75.289,71.336],[76.359,71.153],[75.903,71.874],[77.577,72.267],[79.652,72.32],[81.5,71.75],[80.611,72.583],[80.511,73.648],[82.25,73.85],[84.655,73.806],[86.822,73.937],[86.01,74.46],[87.167,75.116],[88.316,75.144],[90.26,75.64],[92.901,75.773],[93.234,76.047],[95.86,76.14],[96.678,75.915],[98.923,76.447],[100.76,76.43],[101.035,76.862],[101.991,77.288],[104.352,77.698],[106.067,77.374],[104.705,77.127],[106.97,76.974],[107.24,76.48],[108.154,76.723],[111.077,76.71],[113.332,76.222],[114.134,75.848],[113.885,75.328],[112.779,75.032],[110.151,74.477],[109.4,74.18],[110.64,74.04],[112.119,73.788],[113.02,73.977],[113.53,73.335],[113.969,73.595],[115.568,73.753],[118.776,73.588],[119.02,73.12],[123.201,72.971],[123.258,73.735],[125.38,73.56],[126.976,73.565],[128.591,73.039],[129.052,72.399],[128.46,71.98],[129.716,71.193],[131.289,70.787],[132.254,71.836],[133.858,71.386],[135.562,71.655],[137.498,71.348],[138.234,71.628],[139.87,71.488],[139.148,72.416],[140.468,72.849],[149.5,72.2],[150.351,71.606],[152.969,70.842],[157.007,71.031],[158.998,70.867],[159.83,70.453],[159.709,69.722],[160.941,69.437],[162.279,69.642],[164.052,69.668],[165.94,69.472],[167.836,69.583],[169.578,68.694],[170.817,69.014],[170.008,69.653],[170.453,70.097],[173.644,69.817],[175.724,69.877],[178.6,69.4],[180.0,68.964],[180.0,64.98],[179.993,64.974],[178.707,64.535],[177.411,64.608],[178.313,64.076],[178.908,63.252],[179.37,62.983],[179.486,62.569],[179.228,62.304],[177.364,62.522],[174.569,61.769],[173.68,61.653],[172.15,60.95],[170.699,60.336],[170.331,59.882],[168.9,60.574],[166.295,59.789],[165.84,60.16],[164.877,59.732],[163.539,59.869],[163.217,59.211],[162.017,58.243],[162.053,57.839],[163.192,57.615],[163.058,56.159],[162.13,56.122],[161.701,55.286],[162.117,54.855],[160.369,54.344],[160.022,53.203],[158.531,52.959],[158.231,51.943],[156.79,51.011],[156.42,51.7],[155.992,53.159],[155.434,55.381],[155.914,56.768],[156.758,57.365],[156.81,57.832],[158.364,58.056],[160.151,59.315],[161.872,60.343],[163.67,61.141],[164.474,62.551],[163.258,62.466],[162.658,61.643],[160.121,60.544],[159.302,61.774],[156.721,61.434],[154.218,59.758],[155.044,59.145],[152.812,58.884],[151.266,58.781],[151.338,59.504],[149.784,59.656],[148.545,59.164],[145.487,59.336],[142.198,59.04],[138.958,57.088],[135.126,54.73],[136.702,54.604],[137.193,53.977],[138.165,53.755],[138.805,54.255],[139.902,54.19],[141.345,53.09],[141.379,52.239],[140.597,51.24],[140.513,50.046],[140.062,48.447],[138.555,47.0],[138.22,46.308],[136.862,45.144],[135.515,43.989],[134.869,43.398],[133.537,42.811],[132.906,42.798],[132.278,43.285],[130.936,42.553],[130.78,42.22],[130.78,42.22],[130.78,42.22],[130.78,42.22],[130.64,42.395],[130.64,42.395],[130.634,42.903],[131.145,42.93],[131.289,44.112],[131.025,44.968],[131.883,45.321],[133.097,45.144],[133.77,46.117],[134.112,47.212],[134.501,47.578],[135.026,48.478],[133.374,48.183],[132.507,47.789],[130.987,47.79],[130.582,48.73],[129.398,49.441],[127.657,49.76],[127.287,50.74],[126.939,51.354],[126.564,51.784],[125.946,52.793],[125.068,53.161],[123.571,53.459],[122.246,53.432],[121.003,53.251],[120.177,52.754],[120.726,52.516],[120.738,51.964],[120.182,51.644],[119.279,50.583],[119.288,50.143],[117.879,49.511],[116.679,49.889],[115.486,49.805],[114.962,50.14],[114.362,50.248],[112.898,49.544],[111.581,49.378],[110.662,49.13],[109.402,49.293],[108.475,49.283],[107.868,49.794],[106.889,50.274],[105.887,50.406],[104.622,50.275],[103.677,50.09],[102.256,50.511],[102.065,51.26],[100.889,51.517],[99.982,51.634],[98.861,52.047],[97.826,51.011],[98.232,50.422],[97.26,49.726],[95.814,49.977],[94.816,50.013],[94.148,50.481],[93.104,50.495],[92.235,50.802],[90.714,50.332],[88.806,49.471],[87.751,49.297],[87.36,49.215],[86.829,49.827],[85.541,49.693],[85.116,50.117],[84.416,50.311],[83.935,50.889],[83.383,51.069],[81.946,50.812],[80.568,51.388],[80.036,50.865],[77.801,53.404],[76.525,54.177],[76.891,54.491],[74.385,53.547],[73.426,53.49],[73.509,54.036],[72.224,54.377],[71.18,54.133],[70.865,55.17],[69.068,55.385],[68.169,54.97],[65.667,54.601],[65.179,54.354],[61.437,54.006],[60.978,53.665],[61.7,52.98],[60.74,52.72],[60.927,52.448],[59.968,51.96],[61.588,51.273],[61.337,50.799],[59.933,50.842],[59.642,50.545],[58.363,51.064],[56.778,51.044],[55.717,50.622],[54.533,51.026],[52.329,51.719],[50.767,51.693],[48.702,50.605],[48.578,49.875],[47.549,50.455],[46.752,49.356],[47.044,49.152],[46.466,48.394],[47.315,47.716],[48.057,47.744],[48.695,47.076],[48.593,46.561],[49.101,46.399],[48.645,45.806]],[[20.892,54.313],[19.661,54.426],[19.888,54.866],[21.268,55.19],[22.316,55.015],[22.758,54.857],[22.651,54.583],[22.731,54.328],[20.892,54.313]]],"France":[[[6.186,49.464],[6.658,49.202],[8.099,49.018],[7.594,48.333],[7.467,47.621],[7.192,47.45],[6.737,47.542],[6.769,47.288],[6.037,46.726],[6.023,46.273],[6.5,46.43],[6.844,45.991],[6.802,45.709],[7.097,45.333],[6.75,45.029],[7.008,44.255],[7.55,44.128],[7.435,43.694],[6.529,43.129],[4.557,43.4],[3.1,43.075],[2.986,42.473],[1.827,42.343],[0.702,42.796],[0.338,42.58],[-1.503,43.034],[-1.901,43.423],[-1.384,44.023],[-1.194,46.015],[-2.226,47.064],[-2.963,47.57],[-4.492,47.955],[-4.592,48.684],[-3.296,48.902],[-1.617,48.644],[-1.933,49.776],[-0.989,49.347],[1.339,50.127],[1.639,50.947],[2.514,51.149],[2.658,50.797],[3.123,50.78],[3.588,50.379],[4.286,49.907],[4.799,49.985],[5.674,49.529],[5.898,49.443],[6.186,49.464]],[[8.746,42.628],[9.39,43.01],[9.56,42.152],[9.23,41.38],[8.776,41.584],[8.544,42.257],[8.746,42.628]]],"Senegal":[[[-16.714,13.595],[-17.126,14.374],[-17.625,14.73],[-17.185,14.919],[-16.701,15.622],[-16.463,16.135],[-16.121,16.456],[-15.624,16.369],[-15.136,16.587],[-14.577,16.598],[-14.1,16.304],[-13.436,16.039],[-12.831,15.304],[-12.171,14.617],[-12.125,13.995],[-11.928,13.422],[-11.553,13.141],[-11.468,12.755],[-11.514,12.443],[-11.658,12.387],[-12.204,12.466],[-12.279,12.354],[-12.499,12.332],[-13.218,12.576],[-13.7,12.586],[-15.548,12.628],[-15.817,12.516],[-16.148,12.548],[-16.677,12.385],[-16.842,13.151],[-15.931,13.13],[-15.691,13.27],[-15.512,13.279],[-15.141,13.51],[-14.712,13.298],[-14.278,13.281],[-13.845,13.505],[-14.047,13.794],[-14.377,13.626],[-14.687,13.63],[-15.082,13.876],[-15.399,13.86],[-15.625,13.624],[-16.714,13.595]]],"Mali":[[[-11.514,12.443],[-11.468,12.755],[-11.553,13.141],[-11.928,13.422],[-12.125,13.995],[-12.171,14.617],[-11.834,14.799],[-11.666,15.388],[-11.349,15.411],[-10.651,15.133],[-10.087,15.33],[-9.7,15.264],[-9.55,15.486],[-5.538,15.502],[-5.315,16.202],[-5.489,16.325],[-5.971,20.641],[-6.454,24.957],[-4.923,24.975],[-1.55,22.793],[1.823,20.611],[2.061,20.142],[2.684,19.856],[3.147,19.694],[3.158,19.057],[4.267,19.155],[4.27,16.852],[3.723,16.184],[3.638,15.568],[2.75,15.41],[1.386,15.324],[1.016,14.968],[0.375,14.929],[-0.266,14.924],[-0.516,15.116],[-1.066,14.974],[-2.001,14.559],[-2.192,14.246],[-2.968,13.798],[-3.104,13.541],[-3.523,13.338],[-4.006,13.472],[-4.28,13.228],[-4.427,12.543],[-5.221,11.714],[-5.198,11.375],[-5.471,10.951],[-5.404,10.371],[-5.817,10.223],[-6.05,10.096],[-6.205,10.524],[-6.494,10.411],[-6.666,10.431],[-6.851,10.139],[-7.623,10.147],[-7.9,10.297],[-8.03,10.207],[-8.335,10.495],[-8.282,10.793],[-8.407,10.909],[-8.62,10.811],[-8.581,11.136],[-8.376,11.394],[-8.786,11.813],[-8.905,12.088],[-9.127,12.308],[-9.328,12.334],[-9.568,12.194],[-9.891,12.06],[-10.165,11.844],[-10.593,11.924],[-10.871,12.178],[-11.037,12.211],[-11.298,12.078],[-11.456,12.077],[-11.514,12.443]]],"Mauritania":[[[-17.063,21.0],[-16.845,21.333],[-12.929,21.327],[-13.119,22.771],[-12.874,23.285],[-11.937,23.375],[-11.969,25.933],[-8.687,25.881],[-8.684,27.396],[-4.923,24.975],[-6.454,24.957],[-5.971,20.641],[-5.489,16.325],[-5.315,16.202],[-5.538,15.502],[-9.55,15.486],[-9.7,15.264],[-10.087,15.33],[-10.651,15.133],[-11.349,15.411],[-11.666,15.388],[-11.834,14.799],[-12.171,14.617],[-12.831,15.304],[-13.436,16.039],[-14.1,16.304],[-14.577,16.598],[-15.136,16.587],[-15.624,16.369],[-16.121,16.456],[-16.463,16.135],[-16.55,16.674],[-16.271,17.167],[-16.146,18.108],[-16.257,19.097],[-16.378,19.594],[-16.278,20.093],[-16.536,20.568],[-17.063,21.0]]],"Benin":[[[2.692,6.259],[1.865,6.142],[1.619,6.832],[1.664,9.129],[1.463,9.335],[1.425,9.825],[1.078,10.176],[0.772,10.471],[0.9,10.997],[1.243,11.111],[1.447,11.548],[1.936,11.641],[2.154,11.94],[2.49,12.233],[2.849,12.236],[3.611,11.66],[3.572,11.328],[3.797,10.735],[3.6,10.332],[3.705,10.063],[3.22,9.444],[2.912,9.138],[2.724,8.507],[2.749,7.871],[2.692,6.259]]],"Niger":[[[14.851,22.863],[15.097,21.309],[15.471,21.048],[15.487,20.73],[15.903,20.388],[15.686,19.957],[15.3,17.928],[15.248,16.627],[13.972,15.684],[13.54,14.367],[13.957,13.997],[13.954,13.353],[14.596,13.33],[14.496,12.859],[14.214,12.802],[14.181,12.484],[13.995,12.462],[13.319,13.556],[13.084,13.596],[12.302,13.037],[11.528,13.329],[10.99,13.387],[10.701,13.247],[10.115,13.277],[9.525,12.851],[9.015,12.827],[7.805,13.344],[7.331,13.098],[6.82,13.115],[6.445,13.493],[5.443,13.866],[4.368,13.747],[4.108,13.531],[3.967,12.956],[3.681,12.553],[3.611,11.66],[2.849,12.236],[2.49,12.233],[2.154,11.94],[2.177,12.625],[1.024,12.852],[0.993,13.336],[0.43,13.989],[0.296,14.444],[0.375,14.929],[1.016,14.968],[1.386,15.324],[2.75,15.41],[3.638,15.568],[3.723,16.184],[4.27,16.852],[4.267,19.155],[5.678,19.601],[8.573,21.566],[12.0,23.472],[13.581,23.041],[14.144,22.491],[14.851,22.863]]],"Nigeria":[[[2.692,6.259],[2.749,7.871],[2.724,8.507],[2.912,9.138],[3.22,9.444],[3.705,10.063],[3.6,10.332],[3.797,10.735],[3.572,11.328],[3.611,11.66],[3.681,12.553],[3.967,12.956],[4.108,13.531],[4.368,13.747],[5.443,13.866],[6.445,13.493],[6.82,13.115],[7.331,13.098],[7.805,13.344],[9.015,12.827],[9.525,12.851],[10.115,13.277],[10.701,13.247],[10.99,13.387],[11.528,13.329],[12.302,13.037],[13.084,13.596],[13.319,13.556],[13.995,12.462],[14.181,12.484],[14.577,12.085],[14.468,11.905],[14.415,11.572],[13.573,10.799],[13.309,10.16],[13.168,9.641],[12.955,9.418],[12.754,8.718],[12.219,8.306],[12.064,7.8],[11.839,7.397],[11.746,6.981],[11.059,6.644],[10.497,7.055],[10.118,7.039],[9.523,6.453],[9.233,6.444],[8.758,5.48],[8.5,4.772],[7.462,4.412],[7.083,4.465],[6.698,4.241],[5.898,4.262],[5.363,4.888],[5.034,5.612],[4.326,6.271],[3.574,6.258],[2.692,6.259]]],"Cameroon":[[[14.496,12.859],[14.893,12.219],[14.96,11.556],[14.924,10.891],[15.468,9.982],[14.909,9.992],[14.627,9.921],[14.171,10.021],[13.954,9.549],[14.544,8.966],[14.98,8.796],[15.121,8.382],[15.436,7.693],[15.279,7.422],[14.777,6.408],[14.537,6.227],[14.459,5.452],[14.559,5.031],[14.478,4.733],[14.951,4.21],[15.036,3.851],[15.405,3.335],[15.863,3.014],[15.907,2.557],[16.013,2.268],[15.941,1.728],[15.146,1.964],[14.338,2.228],[13.076,2.267],[12.951,2.322],[12.359,2.193],[11.752,2.327],[11.276,2.261],[9.649,2.284],[9.795,3.073],[9.404,3.735],[8.948,3.904],[8.745,4.352],[8.489,4.496],[8.5,4.772],[8.758,5.48],[9.233,6.444],[9.523,6.453],[10.118,7.039],[10.497,7.055],[11.059,6.644],[11.746,6.981],[11.839,7.397],[12.064,7.8],[12.219,8.306],[12.754,8.718],[12.955,9.418],[13.168,9.641],[13.309,10.16],[13.573,10.799],[14.415,11.572],[14.468,11.905],[14.577,12.085],[14.181,12.484],[14.214,12.802],[14.496,12.859]]],"Togo":[[[0.9,10.997],[0.772,10.471],[1.078,10.176],[1.425,9.825],[1.463,9.335],[1.664,9.129],[1.619,6.832],[1.865,6.142],[1.06,5.929],[0.837,6.28],[0.57,6.914],[0.491,7.412],[0.712,8.312],[0.461,8.677],[0.366,9.465],[0.368,10.191],[-0.05,10.707],[0.024,11.019],[0.9,10.997]]],"Ghana":[[[0.024,11.019],[-0.05,10.707],[0.368,10.191],[0.366,9.465],[0.461,8.677],[0.712,8.312],[0.491,7.412],[0.57,6.914],[0.837,6.28],[1.06,5.929],[-0.508,5.343],[-1.064,5.001],[-1.965,4.71],[-2.856,4.994],[-2.811,5.389],[-3.244,6.25],[-2.984,7.38],[-2.562,8.22],[-2.827,9.642],[-2.964,10.395],[-2.94,10.963],[-1.203,11.01],[-0.762,10.937],[-0.439,11.098],[0.024,11.019]]],"Côte d'Ivoire":[[[-8.03,10.207],[-7.9,10.297],[-7.623,10.147],[-6.851,10.139],[-6.666,10.431],[-6.494,10.411],[-6.205,10.524],[-6.05,10.096],[-5.817,10.223],[-5.404,10.371],[-4.955,10.153],[-4.78,9.822],[-4.33,9.611],[-3.98,9.862],[-3.512,9.9],[-2.827,9.642],[-2.562,8.22],[-2.984,7.38],[-3.244,6.25],[-2.811,5.389],[-2.856,4.994],[-3.311,4.984],[-4.009,5.18],[-4.65,5.168],[-5.834,4.994],[-6.529,4.705],[-7.519,4.338],[-7.712,4.365],[-7.635,5.188],[-7.54,5.313],[-7.57,5.707],[-7.994,6.126],[-8.311,6.193],[-8.603,6.468],[-8.385,6.912],[-8.485,7.395],[-8.439,7.686],[-8.281,7.687],[-8.222,8.123],[-8.299,8.316],[-8.203,8.455],[-7.832,8.576],[-8.079,9.376],[-8.31,9.79],[-8.229,10.129],[-8.03,10.207]]],"Guinea":[[[-13.7,12.586],[-13.218,12.576],[-12.499,12.332],[-12.279,12.354],[-12.204,12.466],[-11.658,12.387],[-11.514,12.443],[-11.456,12.077],[-11.298,12.078],[-11.037,12.211],[-10.871,12.178],[-10.593,11.924],[-10.165,11.844],[-9.891,12.06],[-9.568,12.194],[-9.328,12.334],[-9.127,12.308],[-8.905,12.088],[-8.786,11.813],[-8.376,11.394],[-8.581,11.136],[-8.62,10.811],[-8.407,10.909],[-8.282,10.793],[-8.335,10.495],[-8.03,10.207],[-8.229,10.129],[-8.31,9.79],[-8.079,9.376],[-7.832,8.576],[-8.203,8.455],[-8.299,8.316],[-8.222,8.123],[-8.281,7.687],[-8.439,7.686],[-8.722,7.712],[-8.926,7.309],[-9.209,7.314],[-9.403,7.527],[-9.337,7.929],[-9.755,8.541],[-10.017,8.429],[-10.23,8.406],[-10.505,8.349],[-10.494,8.716],[-10.655,8.977],[-10.622,9.268],[-10.839,9.688],[-11.117,10.046],[-11.917,10.047],[-12.15,9.859],[-12.426,9.836],[-12.597,9.62],[-12.712,9.343],[-13.247,8.903],[-13.685,9.495],[-14.074,9.886],[-14.33,10.016],[-14.58,10.214],[-14.693,10.656],[-14.84,10.877],[-15.13,11.04],[-14.686,11.528],[-14.382,11.509],[-14.121,11.677],[-13.901,11.679],[-13.743,11.811],[-13.828,12.143],[-13.719,12.247],[-13.7,12.586]]],"Guinea-Bissau":[[[-16.677,12.385],[-16.148,12.548],[-15.817,12.516],[-15.548,12.628],[-13.7,12.586],[-13.719,12.247],[-13.828,12.143],[-13.743,11.811],[-13.901,11.679],[-14.121,11.677],[-14.382,11.509],[-14.686,11.528],[-15.13,11.04],[-15.664,11.458],[-16.085,11.525],[-16.315,11.807],[-16.309,11.959],[-16.614,12.171],[-16.677,12.385]]],"Liberia":[[[-8.439,7.686],[-8.485,7.395],[-8.385,6.912],[-8.603,6.468],[-8.311,6.193],[-7.994,6.126],[-7.57,5.707],[-7.54,5.313],[-7.635,5.188],[-7.712,4.365],[-7.974,4.356],[-9.005,4.832],[-9.913,5.594],[-10.765,6.141],[-11.439,6.786],[-11.2,7.106],[-11.147,7.397],[-10.696,7.939],[-10.23,8.406],[-10.017,8.429],[-9.755,8.541],[-9.337,7.929],[-9.403,7.527],[-9.209,7.314],[-8.926,7.309],[-8.722,7.712],[-8.439,7.686]]],"Sierra Leone":[[[-13.247,8.903],[-12.712,9.343],[-12.597,9.62],[-12.426,9.836],[-12.15,9.859],[-11.917,10.047],[-11.117,10.046],[-10.839,9.688],[-10.622,9.268],[-10.655,8.977],[-10.494,8.716],[-10.505,8.349],[-10.23,8.406],[-10.696,7.939],[-11.147,7.397],[-11.2,7.106],[-11.439,6.786],[-11.708,6.86],[-12.428,7.263],[-12.949,7.799],[-13.124,8.164],[-13.247,8.903]]],"Burkina Faso":[[[-5.404,10.371],[-5.471,10.951],[-5.198,11.375],[-5.221,11.714],[-4.427,12.543],[-4.28,13.228],[-4.006,13.472],[-3.523,13.338],[-3.104,13.541],[-2.968,13.798],[-2.192,14.246],[-2.001,14.559],[-1.066,14.974],[-0.516,15.116],[-0.266,14.924],[0.375,14.929],[0.296,14.444],[0.43,13.989],[0.993,13.336],[1.024,12.852],[2.177,12.625],[2.154,11.94],[1.936,11.641],[1.447,11.548],[1.243,11.111],[0.9,10.997],[0.024,11.019],[-0.439,11.098],[-0.762,10.937],[-1.203,11.01],[-2.94,10.963],[-2.964,10.395],[-2.827,9.642],[-3.512,9.9],[-3.98,9.862],[-4.33,9.611],[-4.78,9.822],[-4.955,10.153],[-5.404,10.371]]],"Central African Rep.":[[[27.374,5.234],[27.044,5.128],[26.403,5.151],[25.65,5.256],[25.279,5.17],[25.129,4.927],[24.805,4.897],[24.411,5.109],[23.297,4.61],[22.841,4.71],[22.704,4.633],[22.405,4.029],[21.659,4.224],[20.928,4.323],[20.291,4.692],[19.468,5.032],[18.932,4.71],[18.543,4.202],[18.453,3.504],[17.81,3.56],[17.133,3.728],[16.537,3.198],[16.013,2.268],[15.907,2.557],[15.863,3.014],[15.405,3.335],[15.036,3.851],[14.951,4.21],[14.478,4.733],[14.559,5.031],[14.459,5.452],[14.537,6.227],[14.777,6.408],[15.279,7.422],[16.106,7.497],[16.291,7.754],[16.456,7.735],[16.706,7.508],[17.965,7.891],[18.39,8.281],[18.911,8.631],[18.812,8.983],[19.094,9.075],[20.06,9.013],[21.001,9.476],[21.724,10.567],[22.231,10.972],[22.864,11.142],[22.978,10.714],[23.554,10.089],[23.557,9.681],[23.395,9.265],[23.459,8.954],[23.806,8.666],[24.567,8.229],[25.115,7.825],[25.124,7.5],[25.797,6.979],[26.213,6.547],[26.466,5.947],[27.213,5.551],[27.374,5.234]]],"Congo":[[[18.453,3.504],[18.394,2.9],[18.094,2.366],[17.899,1.742],[17.774,0.856],[17.827,0.289],[17.664,-0.058],[17.639,-0.425],[17.524,-0.744],[16.865,-1.226],[16.407,-1.741],[15.973,-2.712],[16.006,-3.535],[15.754,-3.855],[15.171,-4.344],[14.583,-4.97],[14.209,-4.793],[14.145,-4.51],[13.6,-4.5],[13.258,-4.883],[12.996,-4.781],[12.621,-4.438],[12.319,-4.606],[11.915,-5.038],[11.094,-3.979],[11.855,-3.427],[11.478,-2.766],[11.821,-2.514],[12.496,-2.392],[12.575,-1.949],[13.11,-2.429],[13.992,-2.471],[14.299,-1.998],[14.425,-1.333],[14.316,-0.553],[13.843,0.039],[14.276,1.197],[14.027,1.396],[13.283,1.314],[13.003,1.831],[13.076,2.267],[14.338,2.228],[15.146,1.964],[15.941,1.728],[16.013,2.268],[16.537,3.198],[17.133,3.728],[17.81,3.56],[18.453,3.504]]],"Gabon":[[[11.276,2.261],[11.752,2.327],[12.359,2.193],[12.951,2.322],[13.076,2.267],[13.003,1.831],[13.283,1.314],[14.027,1.396],[14.276,1.197],[13.843,0.039],[14.316,-0.553],[14.425,-1.333],[14.299,-1.998],[13.992,-2.471],[13.11,-2.429],[12.575,-1.949],[12.496,-2.392],[11.821,-2.514],[11.478,-2.766],[11.855,-3.427],[11.094,-3.979],[10.066,-2.969],[9.405,-2.144],[8.798,-1.111],[8.83,-0.779],[9.048,-0.459],[9.291,0.269],[9.493,1.01],[9.83,1.068],[11.285,1.058],[11.276,2.261]]],"Eq. Guinea":[[[9.649,2.284],[11.276,2.261],[11.285,1.058],[9.83,1.068],[9.493,1.01],[9.306,1.161],[9.649,2.284]]],"Israel":[[[35.72,32.709],[35.546,32.394],[35.184,32.533],[34.975,31.867],[35.226,31.754],[34.971,31.617],[34.927,31.353],[35.398,31.489],[35.421,31.1],[34.923,29.501],[34.823,29.761],[34.265,31.219],[34.265,31.219],[34.265,31.219],[34.556,31.549],[34.488,31.606],[34.753,32.073],[34.955,32.827],[35.098,33.081],[35.126,33.091],[35.461,33.089],[35.553,33.264],[35.821,33.277],[35.836,32.868],[35.701,32.716],[35.72,32.709]]],"Lebanon":[[[35.821,33.277],[35.553,33.264],[35.461,33.089],[35.126,33.091],[35.482,33.905],[35.98,34.61],[35.998,34.645],[36.448,34.594],[36.612,34.202],[36.066,33.825],[35.821,33.277]]],"Palestine":[[[35.398,31.489],[34.927,31.353],[34.971,31.617],[35.226,31.754],[34.975,31.867],[35.184,32.533],[35.546,32.394],[35.545,31.783],[35.398,31.489]]],"Gambia":[[[-16.714,13.595],[-15.625,13.624],[-15.399,13.86],[-15.082,13.876],[-14.687,13.63],[-14.377,13.626],[-14.047,13.794],[-13.845,13.505],[-14.278,13.281],[-14.712,13.298],[-15.141,13.51],[-15.512,13.279],[-15.691,13.27],[-15.931,13.13],[-16.842,13.151],[-16.714,13.595]]],"Tunisia":[[[9.482,30.308],[9.056,32.103],[8.439,32.506],[8.43,32.748],[7.613,33.344],[7.524,34.097],[8.141,34.655],[8.376,35.48],[8.218,36.433],[8.421,36.946],[9.51,37.35],[10.21,37.23],[10.181,36.724],[11.029,37.092],[11.1,36.9],[10.6,36.41],[10.593,35.947],[10.94,35.699],[10.808,34.834],[10.15,34.331],[10.34,33.786],[10.857,33.769],[11.109,33.293],[11.489,33.137],[11.432,32.369],[10.945,32.082],[10.637,31.761],[9.95,31.376],[10.057,30.962],[9.97,30.539],[9.482,30.308]]],"Algeria":[[[-8.684,27.396],[-8.665,27.589],[-8.666,27.656],[-8.674,28.841],[-7.059,29.579],[-6.061,29.732],[-5.242,30.0],[-4.86,30.501],[-3.69,30.897],[-3.647,31.637],[-3.069,31.724],[-2.617,32.094],[-1.308,32.263],[-1.125,32.652],[-1.388,32.864],[-1.733,33.92],[-1.793,34.528],[-2.17,35.168],[-1.209,35.715],[-0.127,35.889],[0.504,36.301],[1.467,36.606],[3.162,36.784],[4.816,36.865],[5.32,36.717],[6.262,37.111],[7.33,37.118],[7.737,36.886],[8.421,36.946],[8.218,36.433],[8.376,35.48],[8.141,34.655],[7.524,34.097],[7.613,33.344],[8.43,32.748],[8.439,32.506],[9.056,32.103],[9.482,30.308],[9.806,29.425],[9.86,28.96],[9.684,28.144],[9.756,27.688],[9.629,27.141],[9.716,26.512],[9.319,26.094],[9.911,25.365],[9.948,24.937],[10.304,24.379],[10.771,24.563],[11.561,24.098],[12.0,23.472],[8.573,21.566],[5.678,19.601],[4.267,19.155],[3.158,19.057],[3.147,19.694],[2.684,19.856],[2.061,20.142],[1.823,20.611],[-1.55,22.793],[-4.923,24.975],[-8.684,27.396]]],"Jordan":[[[35.546,32.394],[35.72,32.709],[36.834,32.313],[38.792,33.379],[39.195,32.161],[39.005,32.01],[37.002,31.508],[37.999,30.508],[37.668,30.339],[37.504,30.004],[36.741,29.865],[36.501,29.505],[36.069,29.197],[34.956,29.357],[34.923,29.501],[35.421,31.1],[35.398,31.489],[35.545,31.783],[35.546,32.394]]],"Iraq":[[[39.195,32.161],[38.792,33.379],[41.006,34.419],[41.384,35.628],[41.29,36.359],[41.837,36.606],[42.35,37.23],[42.779,37.385],[43.942,37.256],[44.293,37.002],[44.773,37.17],[45.421,35.978],[46.076,35.677],[46.152,35.093],[45.648,34.748],[45.417,33.968],[46.109,33.017],[47.335,32.469],[47.849,31.709],[47.685,30.985],[48.005,30.985],[48.015,30.452],[48.568,29.927],[47.975,29.976],[47.303,30.059],[46.569,29.099],[44.709,29.179],[41.89,31.19],[40.4,31.89],[39.195,32.161]]],"Iran":[[[48.568,29.927],[48.015,30.452],[48.005,30.985],[47.685,30.985],[47.849,31.709],[47.335,32.469],[46.109,33.017],[45.417,33.968],[45.648,34.748],[46.152,35.093],[46.076,35.677],[45.421,35.978],[44.773,37.17],[44.773,37.17],[44.226,37.972],[44.421,38.281],[44.109,39.428],[44.794,39.713],[44.953,39.336],[45.458,38.874],[46.144,38.741],[46.506,38.771],[47.685,39.508],[48.06,39.582],[48.356,39.289],[48.011,38.794],[48.634,38.27],[48.883,38.32],[49.2,37.583],[50.148,37.375],[50.842,36.873],[52.264,36.7],[53.826,36.965],[53.922,37.199],[54.8,37.392],[55.512,37.964],[56.18,37.935],[56.619,38.121],[57.33,38.029],[58.436,37.522],[59.235,37.413],[60.378,36.527],[61.123,36.492],[61.211,35.65],[60.803,34.404],[60.528,33.676],[60.964,33.529],[60.536,32.981],[60.864,32.183],[60.942,31.548],[61.699,31.38],[61.781,30.736],[60.874,29.829],[61.369,29.303],[61.772,28.699],[62.728,28.26],[62.755,27.379],[63.234,27.217],[63.317,26.757],[61.874,26.24],[61.497,25.078],[59.616,25.38],[58.526,25.61],[57.397,25.74],[56.971,26.966],[56.492,27.143],[55.724,26.965],[54.715,26.481],[53.493,26.812],[52.484,27.581],[51.521,27.866],[50.853,28.815],[50.115,30.148],[49.577,29.986],[48.941,30.317],[48.568,29.927]]],"Syria":[[[35.72,32.709],[35.701,32.716],[35.836,32.868],[35.821,33.277],[36.066,33.825],[36.612,34.202],[36.448,34.594],[35.998,34.645],[35.905,35.41],[36.15,35.822],[36.418,36.041],[36.685,36.26],[36.739,36.818],[37.067,36.623],[38.168,36.901],[38.7,36.713],[39.523,36.716],[40.673,37.091],[41.212,37.074],[42.35,37.23],[41.837,36.606],[41.29,36.359],[41.384,35.628],[41.006,34.419],[38.792,33.379],[36.834,32.313],[35.72,32.709]]],"Armenia":[[[46.506,38.771],[46.144,38.741],[45.735,39.32],[45.74,39.474],[45.298,39.472],[45.002,39.74],[44.794,39.713],[44.4,40.005],[43.656,40.254],[43.753,40.74],[43.583,41.092],[44.972,41.248],[45.179,40.985],[45.56,40.812],[45.359,40.562],[45.892,40.218],[45.61,39.9],[46.035,39.628],[46.483,39.464],[46.506,38.771]]],"Sweden":[[[11.027,58.856],[11.468,59.432],[12.3,60.118],[12.631,61.294],[11.992,61.8],[11.931,63.128],[12.58,64.066],[13.572,64.049],[13.92,64.445],[13.556,64.787],[15.108,66.194],[16.109,67.302],[16.769,68.014],[17.729,68.011],[17.994,68.567],[19.879,68.407],[20.025,69.065],[20.646,69.106],[21.979,68.617],[23.539,67.936],[23.566,66.396],[23.903,66.007],[22.183,65.724],[21.214,65.026],[21.37,64.414],[19.779,63.61],[17.848,62.749],[17.12,61.341],[17.831,60.637],[18.788,60.082],[17.869,58.954],[16.829,58.72],[16.448,57.041],[15.88,56.104],[14.667,56.201],[14.101,55.408],[12.943,55.362],[12.625,56.307],[11.788,57.442],[11.027,58.856]]],"Belarus":[[[28.177,56.169],[29.23,55.918],[29.372,55.67],[29.896,55.789],[30.874,55.551],[30.972,55.082],[30.758,54.812],[31.384,54.157],[31.791,53.975],[31.731,53.794],[32.406,53.618],[32.694,53.351],[32.305,53.133],[31.498,53.167],[31.305,53.074],[31.54,52.742],[31.786,52.102],[31.786,52.102],[30.928,52.042],[30.619,51.823],[30.555,51.32],[30.157,51.416],[29.255,51.368],[28.993,51.602],[28.618,51.428],[28.242,51.572],[27.454,51.592],[26.338,51.832],[25.328,51.911],[24.553,51.888],[24.005,51.617],[23.527,51.578],[23.508,52.024],[23.199,52.487],[23.799,52.691],[23.805,53.09],[23.528,53.47],[23.484,53.912],[24.451,53.906],[25.536,54.282],[25.768,54.847],[26.588,55.167],[26.494,55.615],[27.102,55.783],[28.177,56.169]]],"Ukraine":[[[32.159,52.061],[32.412,52.289],[32.716,52.238],[33.753,52.335],[34.392,51.769],[34.142,51.566],[34.225,51.256],[35.022,51.208],[35.378,50.774],[35.356,50.577],[36.626,50.226],[37.393,50.384],[38.011,49.916],[38.595,49.926],[40.069,49.601],[40.081,49.307],[39.675,48.784],[39.896,48.232],[39.738,47.899],[38.771,47.826],[38.255,47.546],[38.224,47.102],[37.425,47.022],[36.76,46.699],[35.824,46.646],[34.962,46.273],[35.013,45.738],[35.021,45.651],[35.51,45.41],[36.53,45.47],[36.335,45.113],[35.24,44.94],[33.883,44.361],[33.326,44.565],[33.547,45.035],[32.454,45.327],[32.631,45.519],[33.588,45.852],[33.436,45.972],[33.299,46.081],[31.744,46.333],[31.675,46.706],[30.749,46.583],[30.378,46.032],[29.603,45.293],[29.15,45.465],[28.68,45.304],[28.234,45.488],[28.485,45.597],[28.66,45.94],[28.934,46.259],[28.863,46.438],[29.072,46.518],[29.171,46.379],[29.76,46.35],[30.025,46.424],[29.838,46.525],[29.909,46.674],[29.56,46.929],[29.415,47.347],[29.051,47.51],[29.123,47.849],[28.671,48.118],[28.26,48.156],[27.523,48.467],[26.858,48.368],[26.619,48.221],[26.197,48.221],[25.946,47.987],[25.208,47.891],[24.866,47.738],[24.402,47.982],[23.761,47.986],[23.142,48.096],[22.711,47.882],[22.641,48.15],[22.086,48.422],[22.281,48.825],[22.558,49.086],[22.776,49.027],[22.518,49.477],[23.427,50.309],[23.923,50.425],[24.03,50.705],[23.527,51.578],[24.005,51.617],[24.553,51.888],[25.328,51.911],[26.338,51.832],[27.454,51.592],[28.242,51.572],[28.618,51.428],[28.993,51.602],[29.255,51.368],[30.157,51.416],[30.555,51.32],[30.619,51.823],[30.928,52.042],[31.786,52.102],[32.159,52.061]]],"Poland":[[[23.484,53.912],[23.528,53.47],[23.805,53.09],[23.799,52.691],[23.199,52.487],[23.508,52.024],[23.527,51.578],[24.03,50.705],[23.923,50.425],[23.427,50.309],[22.518,49.477],[22.776,49.027],[22.558,49.086],[21.608,49.47],[20.888,49.329],[20.416,49.431],[19.825,49.217],[19.321,49.572],[18.91,49.436],[18.853,49.496],[18.393,49.989],[17.649,50.049],[17.555,50.362],[16.869,50.474],[16.719,50.216],[16.176,50.423],[16.239,50.698],[15.491,50.785],[15.017,51.107],[14.607,51.745],[14.685,52.09],[14.438,52.625],[14.075,52.981],[14.353,53.248],[14.12,53.757],[14.803,54.051],[16.363,54.513],[17.623,54.852],[18.621,54.683],[18.696,54.439],[19.661,54.426],[20.892,54.313],[22.731,54.328],[23.244,54.221],[23.484,53.912]]],"Austria":[[[16.98,48.123],[16.904,47.715],[16.341,47.713],[16.534,47.496],[16.202,46.852],[16.012,46.684],[15.137,46.659],[14.632,46.432],[13.806,46.509],[12.376,46.768],[12.153,47.115],[11.165,46.942],[11.049,46.751],[10.443,46.894],[9.932,46.921],[9.48,47.103],[9.633,47.348],[9.594,47.525],[9.896,47.58],[10.402,47.302],[10.545,47.566],[11.426,47.524],[12.141,47.703],[12.621,47.672],[12.933,47.468],[13.026,47.638],[12.884,48.289],[13.243,48.416],[13.596,48.877],[14.339,48.555],[14.901,48.964],[15.253,49.039],[16.03,48.734],[16.499,48.786],[16.96,48.597],[16.88,48.47],[16.98,48.123]]],"Hungary":[[[22.086,48.422],[22.641,48.15],[22.711,47.882],[22.1,47.672],[21.627,46.994],[21.022,46.316],[20.22,46.127],[19.596,46.172],[18.83,45.909],[18.83,45.909],[18.456,45.759],[17.63,45.952],[16.883,46.381],[16.565,46.504],[16.371,46.841],[16.202,46.852],[16.534,47.496],[16.341,47.713],[16.904,47.715],[16.98,48.123],[17.488,47.867],[17.857,47.758],[18.697,47.881],[18.777,48.082],[19.174,48.111],[19.661,48.267],[19.769,48.203],[20.239,48.328],[20.474,48.563],[20.801,48.624],[21.872,48.32],[22.086,48.422]]],"Moldova":[[[26.619,48.221],[26.858,48.368],[27.523,48.467],[28.26,48.156],[28.671,48.118],[29.123,47.849],[29.051,47.51],[29.415,47.347],[29.56,46.929],[29.909,46.674],[29.838,46.525],[30.025,46.424],[29.76,46.35],[29.171,46.379],[29.072,46.518],[28.863,46.438],[28.934,46.259],[28.66,45.94],[28.485,45.597],[28.234,45.488],[28.054,45.945],[28.16,46.372],[28.128,46.81],[27.551,47.405],[27.234,47.827],[26.924,48.123],[26.619,48.221]]],"Romania":[[[28.234,45.488],[28.68,45.304],[29.15,45.465],[29.603,45.293],[29.627,45.035],[29.142,44.82],[28.838,44.914],[28.558,43.707],[27.97,43.812],[27.242,44.176],[26.065,43.943],[25.569,43.688],[24.101,43.741],[23.332,43.897],[22.945,43.824],[22.657,44.235],[22.474,44.409],[22.706,44.578],[22.459,44.703],[22.145,44.478],[21.562,44.769],[21.484,45.181],[20.874,45.416],[20.762,45.735],[20.22,46.127],[21.022,46.316],[21.627,46.994],[22.1,47.672],[22.711,47.882],[23.142,48.096],[23.761,47.986],[24.402,47.982],[24.866,47.738],[25.208,47.891],[25.946,47.987],[26.197,48.221],[26.619,48.221],[26.924,48.123],[27.234,47.827],[27.551,47.405],[28.128,46.81],[28.16,46.372],[28.054,45.945],[28.234,45.488]]],"Lithuania":[[[26.494,55.615],[26.588,55.167],[25.768,54.847],[25.536,54.282],[24.451,53.906],[23.484,53.912],[23.244,54.221],[22.731,54.328],[22.651,54.583],[22.758,54.857],[22.316,55.015],[21.268,55.19],[21.056,56.031],[22.201,56.338],[23.878,56.274],[24.861,56.373],[25.001,56.165],[25.533,56.1],[26.494,55.615]]],"Latvia":[[[27.288,57.475],[27.77,57.244],[27.855,56.759],[28.177,56.169],[27.102,55.783],[26.494,55.615],[25.533,56.1],[25.001,56.165],[24.861,56.373],[23.878,56.274],[22.201,56.338],[21.056,56.031],[21.09,56.784],[21.582,57.412],[22.524,57.753],[23.318,57.006],[24.121,57.026],[24.313,57.793],[25.165,57.97],[25.603,57.848],[26.464,57.476],[27.288,57.475]]],"Germany":[[[14.12,53.757],[14.353,53.248],[14.075,52.981],[14.438,52.625],[14.685,52.09],[14.607,51.745],[15.017,51.107],[14.571,51.002],[14.307,51.117],[14.056,50.927],[13.338,50.733],[12.967,50.484],[12.24,50.266],[12.415,49.969],[12.521,49.547],[13.031,49.307],[13.596,48.877],[13.243,48.416],[12.884,48.289],[13.026,47.638],[12.933,47.468],[12.621,47.672],[12.141,47.703],[11.426,47.524],[10.545,47.566],[10.402,47.302],[9.896,47.58],[9.594,47.525],[8.523,47.831],[8.317,47.614],[7.467,47.621],[7.594,48.333],[8.099,49.018],[6.658,49.202],[6.186,49.464],[6.243,49.902],[6.043,50.128],[6.157,50.804],[5.989,51.852],[6.589,51.852],[6.843,52.228],[7.092,53.144],[6.905,53.482],[7.1,53.694],[7.936,53.748],[8.122,53.528],[8.801,54.021],[8.572,54.396],[8.526,54.963],[9.282,54.831],[9.922,54.983],[9.94,54.597],[10.95,54.364],[10.939,54.009],[11.956,54.196],[12.518,54.47],[13.647,54.076],[14.12,53.757]]],"Bulgaria":[[[22.657,44.235],[22.945,43.824],[23.332,43.897],[24.101,43.741],[25.569,43.688],[26.065,43.943],[27.242,44.176],[27.97,43.812],[28.558,43.707],[28.039,43.293],[27.674,42.578],[27.997,42.007],[27.136,42.141],[26.117,41.827],[26.106,41.329],[25.197,41.234],[24.493,41.584],[23.692,41.309],[22.952,41.338],[22.881,41.999],[22.381,42.32],[22.545,42.461],[22.437,42.58],[22.605,42.899],[22.986,43.211],[22.5,43.643],[22.41,44.008],[22.657,44.235]]],"Greece":[[[26.29,35.3],[26.165,35.005],[24.725,34.92],[24.735,35.085],[23.515,35.28],[23.7,35.705],[24.247,35.368],[25.025,35.425],[25.769,35.354],[25.745,35.18],[26.29,35.3]],[[22.952,41.338],[23.692,41.309],[24.493,41.584],[25.197,41.234],[26.106,41.329],[26.117,41.827],[26.604,41.562],[26.295,40.936],[26.057,40.824],[25.448,40.853],[24.926,40.947],[23.715,40.687],[24.408,40.125],[23.9,39.962],[23.343,39.961],[22.814,40.476],[22.626,40.257],[22.85,39.659],[23.35,39.19],[22.973,38.971],[23.53,38.51],[24.025,38.22],[24.04,37.655],[23.115,37.92],[23.41,37.41],[22.775,37.305],[23.154,36.423],[22.49,36.41],[21.67,36.845],[21.295,37.645],[21.12,38.31],[20.73,38.77],[20.218,39.34],[20.15,39.625],[20.615,40.11],[20.675,40.435],[21.0,40.58],[21.02,40.843],[21.674,40.931],[22.055,41.15],[22.597,41.13],[22.762,41.305],[22.952,41.338]]],"Turkey":[[[44.773,37.17],[44.293,37.002],[43.942,37.256],[42.779,37.385],[42.35,37.23],[41.212,37.074],[40.673,37.091],[39.523,36.716],[38.7,36.713],[38.168,36.901],[37.067,36.623],[36.739,36.818],[36.685,36.26],[36.418,36.041],[36.15,35.822],[35.782,36.275],[36.161,36.651],[35.551,36.565],[34.715,36.796],[34.027,36.22],[32.509,36.108],[31.7,36.644],[30.622,36.678],[30.391,36.263],[29.7,36.144],[28.733,36.677],[27.641,36.659],[27.049,37.653],[26.318,38.208],[26.805,38.986],[26.171,39.464],[27.28,40.42],[28.82,40.46],[29.24,41.22],[31.146,41.088],[32.348,41.736],[33.513,42.019],[35.168,42.04],[36.913,41.335],[38.348,40.949],[39.513,41.103],[40.373,41.014],[41.554,41.536],[42.62,41.583],[43.583,41.092],[43.753,40.74],[43.656,40.254],[44.4,40.005],[44.794,39.713],[44.109,39.428],[44.421,38.281],[44.226,37.972],[44.773,37.17],[44.773,37.17]],[[26.117,41.827],[27.136,42.141],[27.997,42.007],[28.116,41.623],[28.988,41.3],[28.806,41.055],[27.619,41.0],[27.192,40.691],[26.358,40.152],[26.043,40.618],[26.057,40.824],[26.295,40.936],[26.604,41.562],[26.117,41.827]]],"Albania":[[[21.02,40.843],[21.0,40.58],[20.675,40.435],[20.615,40.11],[20.15,39.625],[19.98,39.695],[19.96,39.915],[19.406,40.251],[19.319,40.727],[19.404,41.41],[19.54,41.72],[19.372,41.878],[19.372,41.878],[19.304,42.196],[19.738,42.688],[19.802,42.5],[20.071,42.589],[20.284,42.32],[20.523,42.218],[20.59,41.855],[20.59,41.855],[20.463,41.515],[20.605,41.086],[21.02,40.843]]],"Croatia":[[[16.565,46.504],[16.883,46.381],[17.63,45.952],[18.456,45.759],[18.83,45.909],[19.073,45.522],[19.39,45.237],[19.005,44.86],[18.553,45.082],[17.862,45.068],[17.002,45.234],[16.535,45.212],[16.318,45.004],[15.959,45.234],[15.75,44.819],[16.24,44.351],[16.456,44.041],[16.916,43.668],[17.297,43.446],[17.675,43.029],[18.56,42.65],[18.45,42.48],[18.45,42.48],[17.51,42.85],[16.93,43.21],[16.015,43.507],[15.174,44.243],[15.376,44.318],[14.92,44.738],[14.902,45.076],[14.259,45.234],[13.952,44.802],[13.657,45.137],[13.679,45.484],[13.715,45.5],[14.412,45.466],[14.595,45.635],[14.935,45.472],[15.328,45.452],[15.324,45.732],[15.672,45.834],[15.769,46.238],[16.565,46.504]]],"Switzerland":[[[9.594,47.525],[9.633,47.348],[9.48,47.103],[9.932,46.921],[10.443,46.894],[10.363,46.484],[9.923,46.315],[9.183,46.44],[8.966,46.037],[8.49,46.005],[8.317,46.164],[7.756,45.824],[7.274,45.777],[6.844,45.991],[6.5,46.43],[6.023,46.273],[6.037,46.726],[6.769,47.288],[6.737,47.542],[7.192,47.45],[7.467,47.621],[8.317,47.614],[8.523,47.831],[9.594,47.525]]],"Luxembourg":[[[6.043,50.128],[6.243,49.902],[6.186,49.464],[5.898,49.443],[5.674,49.529],[5.782,50.09],[6.043,50.128]]],"Belgium":[[[6.157,50.804],[6.043,50.128],[5.782,50.09],[5.674,49.529],[4.799,49.985],[4.286,49.907],[3.588,50.379],[3.123,50.78],[2.658,50.797],[2.514,51.149],[3.315,51.346],[3.315,51.346],[3.315,51.346],[4.047,51.267],[4.974,51.475],[5.607,51.037],[6.157,50.804]]],"Netherlands":[[[6.905,53.482],[7.092,53.144],[6.843,52.228],[6.589,51.852],[5.989,51.852],[6.157,50.804],[5.607,51.037],[4.974,51.475],[4.047,51.267],[3.315,51.346],[3.315,51.346],[3.83,51.621],[4.706,53.092],[6.074,53.51],[6.905,53.482]]],"Portugal":[[[-9.035,41.881],[-8.672,42.135],[-8.264,42.28],[-8.013,41.791],[-7.423,41.792],[-7.251,41.918],[-6.669,41.883],[-6.389,41.382],[-6.851,41.111],[-6.864,40.331],[-7.026,40.185],[-7.067,39.712],[-7.499,39.63],[-7.098,39.03],[-7.374,38.373],[-7.029,38.076],[-7.167,37.804],[-7.537,37.429],[-7.454,37.098],[-7.856,36.838],[-8.383,36.979],[-8.899,36.869],[-8.746,37.651],[-8.84,38.266],[-9.287,38.358],[-9.527,38.737],[-9.447,39.392],[-9.048,39.755],[-8.977,40.159],[-8.769,40.761],[-8.791,41.184],[-8.991,41.543],[-9.035,41.881]]],"Spain":[[[-7.454,37.098],[-7.537,37.429],[-7.167,37.804],[-7.029,38.076],[-7.374,38.373],[-7.098,39.03],[-7.499,39.63],[-7.067,39.712],[-7.026,40.185],[-6.864,40.331],[-6.851,41.111],[-6.389,41.382],[-6.669,41.883],[-7.251,41.918],[-7.423,41.792],[-8.013,41.791],[-8.264,42.28],[-8.672,42.135],[-9.035,41.881],[-8.984,42.593],[-9.393,43.027],[-7.978,43.748],[-6.754,43.568],[-5.412,43.574],[-4.348,43.403],[-3.518,43.456],[-1.901,43.423],[-1.503,43.034],[0.338,42.58],[0.702,42.796],[1.827,42.343],[2.986,42.473],[3.039,41.892],[2.092,41.226],[0.811,41.015],[0.721,40.678],[0.107,40.124],[-0.279,39.31],[0.111,38.739],[-0.467,38.292],[-0.683,37.642],[-1.438,37.443],[-2.146,36.674],[-3.416,36.659],[-4.369,36.678],[-4.995,36.325],[-5.377,35.947],[-5.866,36.03],[-6.237,36.368],[-6.52,36.943],[-7.454,37.098]]],"Ireland":[[[-6.198,53.868],[-6.033,53.153],[-6.789,52.26],[-8.562,51.669],[-9.977,51.82],[-9.166,52.865],[-9.689,53.881],[-8.328,54.665],[-7.572,55.132],[-7.366,54.596],[-7.572,54.06],[-6.954,54.074],[-6.198,53.868]]],"Italy":[[[10.443,46.894],[11.049,46.751],[11.165,46.942],[12.153,47.115],[12.376,46.768],[13.806,46.509],[13.698,46.017],[13.938,45.591],[13.142,45.737],[12.329,45.382],[12.384,44.885],[12.261,44.6],[12.589,44.091],[13.527,43.588],[14.03,42.761],[15.143,41.955],[15.926,41.961],[16.17,41.74],[15.889,41.541],[16.785,41.18],[17.519,40.877],[18.377,40.356],[18.48,40.169],[18.293,39.811],[17.738,40.278],[16.87,40.442],[16.449,39.795],[17.171,39.425],[17.053,38.903],[16.635,38.844],[16.101,37.986],[15.684,37.909],[15.688,38.215],[15.892,38.751],[16.109,38.965],[15.719,39.544],[15.414,40.048],[14.998,40.173],[14.703,40.605],[14.061,40.786],[13.628,41.188],[12.888,41.253],[12.107,41.705],[11.192,42.355],[10.512,42.931],[10.2,43.92],[9.702,44.036],[8.889,44.366],[8.429,44.231],[7.851,43.767],[7.435,43.694],[7.55,44.128],[7.008,44.255],[6.75,45.029],[7.097,45.333],[6.802,45.709],[6.844,45.991],[7.274,45.777],[7.756,45.824],[8.317,46.164],[8.49,46.005],[8.966,46.037],[9.183,46.44],[9.923,46.315],[10.363,46.484],[10.443,46.894]],[[14.761,38.144],[15.52,38.231],[15.16,37.444],[15.31,37.134],[15.1,36.62],[14.335,36.997],[13.827,37.105],[12.431,37.613],[12.571,38.126],[13.741,38.035],[14.761,38.144]],[[8.71,40.9],[9.21,41.21],[9.81,40.5],[9.67,39.177],[9.215,39.24],[8.807,38.907],[8.428,39.172],[8.388,40.378],[8.16,40.95],[8.71,40.9]]],"Denmark":[[[9.922,54.983],[9.282,54.831],[8.526,54.963],[8.12,55.518],[8.09,56.54],[8.257,56.81],[8.543,57.11],[9.424,57.172],[9.776,57.448],[10.58,57.73],[10.546,57.216],[10.25,56.89],[10.37,56.61],[10.912,56.459],[10.668,56.081],[10.37,56.19],[9.65,55.47],[9.922,54.983]],[[12.371,56.111],[12.69,55.61],[12.09,54.8],[11.044,55.365],[10.904,55.78],[12.371,56.111]]],"United Kingdom":[[[-6.198,53.868],[-6.954,54.074],[-7.572,54.06],[-7.366,54.596],[-7.572,55.132],[-6.734,55.173],[-5.662,54.555],[-6.198,53.868]],[[-3.094,53.405],[-3.092,53.404],[-2.945,53.985],[-3.615,54.601],[-3.63,54.615],[-4.844,54.791],[-5.083,55.062],[-4.719,55.508],[-5.048,55.784],[-5.586,55.311],[-5.645,56.275],[-6.15,56.785],[-5.787,57.819],[-5.01,58.63],[-4.211,58.551],[-3.005,58.635],[-4.074,57.553],[-3.055,57.69],[-1.959,57.685],[-2.22,56.87],[-3.119,55.974],[-2.085,55.91],[-2.006,55.805],[-1.115,54.625],[-0.43,54.464],[0.185,53.325],[0.47,52.93],[1.682,52.74],[1.56,52.1],[1.051,51.807],[1.45,51.289],[0.55,50.766],[-0.788,50.775],[-2.49,50.5],[-2.956,50.697],[-3.617,50.228],[-4.543,50.342],[-5.245,49.96],[-5.777,50.16],[-4.31,51.21],[-3.415,51.426],[-3.423,51.427],[-4.984,51.593],[-5.267,51.991],[-4.222,52.301],[-4.77,52.84],[-4.58,53.495],[-3.094,53.405]]],"Azerbaijan":[[[46.405,41.861],[46.686,41.827],[47.373,41.22],[47.816,41.151],[47.987,41.406],[48.584,41.809],[49.11,41.282],[49.619,40.573],[50.085,40.526],[50.393,40.257],[49.569,40.176],[49.395,39.399],[49.223,39.049],[48.857,38.815],[48.883,38.32],[48.634,38.27],[48.011,38.794],[48.356,39.289],[48.06,39.582],[47.685,39.508],[46.506,38.771],[46.483,39.464],[46.035,39.628],[45.61,39.9],[45.892,40.218],[45.359,40.562],[45.56,40.812],[45.179,40.985],[44.972,41.248],[45.217,41.411],[45.963,41.124],[46.502,41.064],[46.638,41.182],[46.145,41.723],[46.405,41.861]],[[46.144,38.741],[45.458,38.874],[44.953,39.336],[44.794,39.713],[45.002,39.74],[45.298,39.472],[45.74,39.474],[45.735,39.32],[46.144,38.741]]],"Georgia":[[[39.955,43.435],[40.077,43.553],[40.922,43.382],[42.394,43.22],[43.756,42.741],[43.931,42.555],[44.538,42.712],[45.47,42.503],[45.776,42.092],[46.405,41.861],[46.145,41.723],[46.638,41.182],[46.502,41.064],[45.963,41.124],[45.217,41.411],[44.972,41.248],[43.583,41.092],[42.62,41.583],[41.554,41.536],[41.703,41.963],[41.453,42.645],[40.875,43.014],[40.321,43.129],[39.955,43.435]]],"Slovenia":[[[13.806,46.509],[14.632,46.432],[15.137,46.659],[16.012,46.684],[16.202,46.852],[16.371,46.841],[16.565,46.504],[15.769,46.238],[15.672,45.834],[15.324,45.732],[15.328,45.452],[14.935,45.472],[14.595,45.635],[14.412,45.466],[13.715,45.5],[13.938,45.591],[13.698,46.017],[13.806,46.509]]],"Slovakia":[[[22.558,49.086],[22.281,48.825],[22.086,48.422],[21.872,48.32],[20.801,48.624],[20.474,48.563],[20.239,48.328],[19.769,48.203],[19.661,48.267],[19.174,48.111],[18.777,48.082],[18.697,47.881],[17.857,47.758],[17.488,47.867],[16.98,48.123],[16.88,48.47],[16.96,48.597],[17.102,48.817],[17.545,48.8],[17.886,48.903],[17.914,48.996],[18.105,49.044],[18.17,49.272],[18.4,49.315],[18.555,49.495],[18.853,49.496],[18.91,49.436],[19.321,49.572],[19.825,49.217],[20.416,49.431],[20.888,49.329],[21.608,49.47],[22.558,49.086]]],"Czechia":[[[15.017,51.107],[15.491,50.785],[16.239,50.698],[16.176,50.423],[16.719,50.216],[16.869,50.474],[17.555,50.362],[17.649,50.049],[18.393,49.989],[18.853,49.496],[18.555,49.495],[18.4,49.315],[18.17,49.272],[18.105,49.044],[17.914,48.996],[17.886,48.903],[17.545,48.8],[17.102,48.817],[16.96,48.597],[16.499,48.786],[16.03,48.734],[15.253,49.039],[14.901,48.964],[14.339,48.555],[13.596,48.877],[13.031,49.307],[12.521,49.547],[12.415,49.969],[12.24,50.266],[12.967,50.484],[13.338,50.733],[14.056,50.927],[14.307,51.117],[14.571,51.002],[15.017,51.107]]],"Eritrea":[[[36.43,14.422],[36.323,14.822],[36.754,16.292],[36.853,16.957],[37.167,17.263],[37.904,17.428],[38.41,17.998],[38.991,16.841],[39.266,15.923],[39.814,15.436],[41.179,14.491],[41.735,13.921],[42.277,13.344],[42.59,13.0],[43.081,12.7],[42.78,12.455],[42.352,12.542],[42.01,12.866],[41.599,13.452],[41.155,13.773],[40.897,14.119],[40.026,14.52],[39.341,14.532],[39.099,14.741],[38.513,14.505],[37.906,14.959],[37.594,14.213],[36.43,14.422]]],"Yemen":[[[52.0,19.0],[52.782,17.35],[53.109,16.651],[52.385,16.382],[52.192,15.938],[52.168,15.597],[51.173,15.175],[49.575,14.709],[48.679,14.003],[48.239,13.948],[47.939,14.007],[47.354,13.592],[46.717,13.4],[45.878,13.348],[45.625,13.291],[45.406,13.027],[45.144,12.954],[44.99,12.7],[44.495,12.722],[44.175,12.586],[43.483,12.637],[43.223,13.221],[43.251,13.768],[43.088,14.063],[42.892,14.802],[42.605,15.213],[42.805,15.262],[42.702,15.719],[42.824,15.912],[42.779,16.348],[43.218,16.667],[43.116,17.088],[43.381,17.58],[43.792,17.32],[44.063,17.41],[45.217,17.433],[45.4,17.333],[46.367,17.233],[46.75,17.283],[47.0,16.95],[47.467,17.117],[48.183,18.167],[49.117,18.617],[52.0,19.0]]],"Saudi Arabia":[[[34.956,29.357],[36.069,29.197],[36.501,29.505],[36.741,29.865],[37.504,30.004],[37.668,30.339],[37.999,30.508],[37.002,31.508],[39.005,32.01],[39.195,32.161],[40.4,31.89],[41.89,31.19],[44.709,29.179],[46.569,29.099],[47.46,29.003],[47.709,28.526],[48.416,28.552],[48.808,27.69],[49.3,27.461],[49.471,27.11],[50.152,26.69],[50.213,26.277],[50.113,25.944],[50.24,25.608],[50.527,25.328],[50.661,25.0],[50.81,24.755],[51.112,24.556],[51.39,24.627],[51.58,24.245],[51.618,24.014],[52.001,23.001],[55.007,22.497],[55.208,22.708],[55.667,22.0],[55.0,20.0],[52.0,19.0],[49.117,18.617],[48.183,18.167],[47.467,17.117],[47.0,16.95],[46.75,17.283],[46.367,17.233],[45.4,17.333],[45.217,17.433],[44.063,17.41],[43.792,17.32],[43.381,17.58],[43.116,17.088],[43.218,16.667],[42.779,16.348],[42.65,16.775],[42.348,17.076],[42.271,17.475],[41.754,17.833],[41.221,18.672],[40.939,19.486],[40.248,20.175],[39.802,20.339],[39.139,21.292],[39.024,21.987],[39.066,22.58],[38.493,23.688],[38.024,24.079],[37.484,24.285],[37.155,24.858],[37.209,25.085],[36.932,25.603],[36.64,25.826],[36.249,26.57],[35.64,27.377],[35.13,28.063],[34.632,28.059],[34.788,28.607],[34.832,28.957],[34.956,29.357]]],"N. Cyprus":[[[32.732,35.14],[32.802,35.146],[32.947,35.387],[33.667,35.373],[34.576,35.672],[33.901,35.246],[33.974,35.059],[33.866,35.094],[33.675,35.018],[33.526,35.039],[33.476,35.0],[33.456,35.101],[33.384,35.163],[33.191,35.173],[32.92,35.088],[32.732,35.14]]],"Cyprus":[[[32.732,35.14],[32.92,35.088],[33.191,35.173],[33.384,35.163],[33.456,35.101],[33.476,35.0],[33.526,35.039],[33.675,35.018],[33.866,35.094],[33.974,35.059],[34.005,34.978],[32.98,34.572],[32.49,34.702],[32.257,35.103],[32.732,35.14]]],"Morocco":[[[-2.17,35.168],[-1.793,34.528],[-1.733,33.92],[-1.388,32.864],[-1.125,32.652],[-1.308,32.263],[-2.617,32.094],[-3.069,31.724],[-3.647,31.637],[-3.69,30.897],[-4.86,30.501],[-5.242,30.0],[-6.061,29.732],[-7.059,29.579],[-8.674,28.841],[-8.666,27.656],[-8.818,27.656],[-8.795,27.121],[-9.413,27.088],[-9.735,26.861],[-10.189,26.861],[-10.551,26.991],[-11.393,26.883],[-11.718,26.104],[-12.031,26.031],[-12.501,24.77],[-13.891,23.691],[-14.221,22.31],[-14.631,21.861],[-14.751,21.501],[-17.003,21.421],[-17.02,21.422],[-16.973,21.886],[-16.589,22.158],[-16.262,22.679],[-16.326,23.018],[-15.983,23.723],[-15.426,24.359],[-15.089,24.52],[-14.825,25.104],[-14.801,25.636],[-14.44,26.254],[-13.774,26.619],[-13.14,27.64],[-13.122,27.654],[-12.619,28.038],[-11.689,28.149],[-10.901,28.832],[-10.4,29.099],[-9.565,29.934],[-9.815,31.178],[-9.435,32.038],[-9.301,32.565],[-8.657,33.24],[-7.654,33.697],[-6.913,34.11],[-6.244,35.146],[-5.93,35.76],[-5.194,35.755],[-4.591,35.331],[-3.64,35.4],[-2.604,35.179],[-2.17,35.168]]],"Egypt":[[[36.866,22.0],[32.9,22.0],[29.02,22.0],[25.0,22.0],[25.0,25.682],[25.0,29.239],[24.7,30.044],[24.958,30.662],[24.803,31.089],[25.165,31.569],[26.495,31.586],[27.458,31.321],[28.45,31.026],[28.914,30.87],[29.683,31.187],[30.095,31.473],[30.977,31.556],[31.688,31.43],[31.96,30.934],[32.192,31.26],[32.994,31.024],[33.773,30.967],[34.265,31.219],[34.265,31.219],[34.823,29.761],[34.923,29.501],[34.642,29.099],[34.427,28.344],[34.155,27.823],[33.921,27.649],[33.588,27.971],[33.137,28.418],[32.423,29.851],[32.32,29.76],[32.735,28.705],[33.349,27.7],[34.105,26.142],[34.474,25.599],[34.795,25.034],[35.692,23.927],[35.494,23.752],[35.526,23.102],[36.691,22.205],[36.866,22.0]]],"Libya":[[[25.0,22.0],[25.0,20.003],[23.85,20.0],[23.838,19.58],[19.849,21.495],[15.861,23.41],[14.851,22.863],[14.144,22.491],[13.581,23.041],[12.0,23.472],[11.561,24.098],[10.771,24.563],[10.304,24.379],[9.948,24.937],[9.911,25.365],[9.319,26.094],[9.716,26.512],[9.629,27.141],[9.756,27.688],[9.684,28.144],[9.86,28.96],[9.806,29.425],[9.482,30.308],[9.97,30.539],[10.057,30.962],[9.95,31.376],[10.637,31.761],[10.945,32.082],[11.432,32.369],[11.489,33.137],[12.663,32.793],[13.083,32.879],[13.919,32.712],[15.246,32.265],[15.714,31.376],[16.612,31.182],[18.021,30.764],[19.086,30.266],[19.574,30.526],[20.053,30.986],[19.82,31.752],[20.134,32.238],[20.855,32.707],[21.543,32.843],[22.896,32.639],[23.237,32.191],[23.609,32.187],[23.928,32.017],[24.921,31.899],[25.165,31.569],[24.803,31.089],[24.958,30.662],[24.7,30.044],[25.0,29.239],[25.0,25.682],[25.0,22.0]]],"Ethiopia":[[[47.789,8.003],[44.964,5.002],[43.661,4.958],[42.77,4.253],[42.129,4.234],[41.855,3.919],[41.172,3.919],[40.768,4.257],[39.855,3.839],[39.559,3.422],[38.893,3.501],[38.671,3.616],[38.437,3.589],[38.121,3.599],[36.855,4.448],[36.159,4.448],[35.817,4.777],[35.817,5.338],[35.298,5.506],[34.707,6.594],[34.25,6.826],[34.075,7.226],[33.568,7.713],[32.954,7.785],[33.295,8.355],[33.826,8.379],[33.975,8.685],[33.962,9.584],[34.257,10.63],[34.731,10.91],[34.832,11.319],[35.26,12.083],[35.864,12.578],[36.27,13.563],[36.43,14.422],[37.594,14.213],[37.906,14.959],[38.513,14.505],[39.099,14.741],[39.341,14.532],[40.026,14.52],[40.897,14.119],[41.155,13.773],[41.599,13.452],[42.01,12.866],[42.352,12.542],[42.0,12.1],[41.662,11.631],[41.74,11.355],[41.756,11.051],[42.314,11.034],[42.555,11.105],[42.777,10.927],[42.559,10.573],[42.928,10.022],[43.297,9.54],[43.679,9.184],[46.948,7.997],[47.789,8.003]]],"Djibouti":[[[42.352,12.542],[42.78,12.455],[43.081,12.7],[43.318,12.39],[43.286,11.975],[42.716,11.736],[43.145,11.462],[42.777,10.927],[42.555,11.105],[42.314,11.034],[41.756,11.051],[41.74,11.355],[41.662,11.631],[42.0,12.1],[42.352,12.542]]],"Somaliland":[[[48.948,11.411],[48.948,11.411],[48.942,11.394],[48.938,10.982],[48.938,9.974],[48.938,9.452],[48.487,8.838],[47.789,8.003],[46.948,7.997],[43.679,9.184],[43.297,9.54],[42.928,10.022],[42.559,10.573],[42.777,10.927],[43.145,11.462],[43.471,11.278],[43.667,10.864],[44.118,10.446],[44.614,10.442],[45.557,10.698],[46.645,10.817],[47.526,11.127],[48.022,11.193],[48.379,11.375],[48.948,11.411],[48.948,11.411]]],"Uganda":[[[33.904,-0.95],[31.866,-1.027],[30.77,-1.015],[30.419,-1.135],[29.822,-1.443],[29.579,-1.341],[29.588,-0.587],[29.82,-0.205],[29.876,0.597],[30.086,1.062],[30.469,1.584],[30.853,1.849],[31.174,2.204],[30.773,2.34],[30.834,3.509],[30.834,3.509],[31.246,3.782],[31.881,3.558],[32.686,3.792],[33.39,3.79],[34.005,4.25],[34.479,3.556],[34.596,3.054],[35.036,1.906],[34.672,1.177],[34.18,0.515],[33.894,0.11],[33.904,-0.95]]],"Bosnia and Herz.":[[[18.56,42.65],[17.675,43.029],[17.297,43.446],[16.916,43.668],[16.456,44.041],[16.24,44.351],[15.75,44.819],[15.959,45.234],[16.318,45.004],[16.535,45.212],[17.002,45.234],[17.862,45.068],[18.553,45.082],[19.005,44.86],[19.005,44.86],[19.368,44.863],[19.118,44.423],[19.6,44.038],[19.454,43.568],[19.219,43.524],[19.032,43.433],[18.706,43.2],[18.56,42.65]]],"North Macedonia":[[[22.381,42.32],[22.881,41.999],[22.952,41.338],[22.762,41.305],[22.597,41.13],[22.055,41.15],[21.674,40.931],[21.02,40.843],[20.605,41.086],[20.463,41.515],[20.59,41.855],[20.59,41.855],[20.717,41.847],[20.762,42.052],[21.353,42.207],[21.577,42.245],[21.917,42.304],[22.381,42.32]]],"Serbia":[[[18.83,45.909],[18.83,45.909],[19.596,46.172],[20.22,46.127],[20.762,45.735],[20.874,45.416],[21.484,45.181],[21.562,44.769],[22.145,44.478],[22.459,44.703],[22.706,44.578],[22.474,44.409],[22.657,44.235],[22.41,44.008],[22.5,43.643],[22.986,43.211],[22.605,42.899],[22.437,42.58],[22.545,42.461],[22.381,42.32],[21.917,42.304],[21.577,42.245],[21.543,42.32],[21.663,42.439],[21.775,42.683],[21.633,42.677],[21.439,42.863],[21.274,42.91],[21.143,43.069],[20.957,43.131],[20.814,43.272],[20.635,43.217],[20.497,42.885],[20.258,42.813],[20.34,42.899],[19.959,43.106],[19.63,43.214],[19.484,43.352],[19.219,43.524],[19.454,43.568],[19.6,44.038],[19.118,44.423],[19.368,44.863],[19.005,44.86],[19.005,44.86],[19.39,45.237],[19.073,45.522],[18.83,45.909]]],"Montenegro":[[[20.071,42.589],[19.802,42.5],[19.738,42.688],[19.304,42.196],[19.372,41.878],[19.162,41.955],[18.882,42.282],[18.45,42.48],[18.56,42.65],[18.706,43.2],[19.032,43.433],[19.219,43.524],[19.484,43.352],[19.63,43.214],[19.959,43.106],[20.34,42.899],[20.258,42.813],[20.071,42.589]]],"Kosovo":[[[20.59,41.855],[20.523,42.218],[20.284,42.32],[20.071,42.589],[20.258,42.813],[20.497,42.885],[20.635,43.217],[20.814,43.272],[20.957,43.131],[21.143,43.069],[21.274,42.91],[21.439,42.863],[21.633,42.677],[21.775,42.683],[21.663,42.439],[21.543,42.32],[21.577,42.245],[21.353,42.207],[20.762,42.052],[20.717,41.847],[20.59,41.855]]],"S. Sudan":[[[30.834,3.509],[29.954,4.174],[29.716,4.601],[29.159,4.389],[28.697,4.455],[28.429,4.287],[27.98,4.408],[27.374,5.234],[27.213,5.551],[26.466,5.947],[26.213,6.547],[25.797,6.979],[25.124,7.5],[25.115,7.825],[24.567,8.229],[23.887,8.62],[24.194,8.729],[24.537,8.918],[24.795,9.81],[25.07,10.274],[25.791,10.411],[25.962,10.136],[26.477,9.553],[26.752,9.467],[27.113,9.639],[27.834,9.604],[27.971,9.398],[28.967,9.398],[29.001,9.604],[29.516,9.793],[29.619,10.085],[29.997,10.291],[30.838,9.707],[31.353,9.81],[31.851,10.531],[32.4,11.081],[32.314,11.681],[32.074,11.973],[32.675,12.025],[32.743,12.248],[33.207,12.179],[33.087,11.441],[33.207,10.72],[33.722,10.325],[33.842,9.982],[33.825,9.484],[33.963,9.464],[33.975,8.685],[33.826,8.379],[33.295,8.355],[32.954,7.785],[33.568,7.713],[34.075,7.226],[34.25,6.826],[34.707,6.594],[35.298,5.506],[34.62,4.847],[34.005,4.25],[33.39,3.79],[32.686,3.792],[31.881,3.558],[31.246,3.782],[30.834,3.509]]]},"rules":{"countries":{"MAR":"maroc|marocain[a-z]*|morocco|moroccan","FRA":"france|francais[a-z]*|french","NGA":"nigeria|nigerian[a-z]*","EGY":"egypte|egypt|egyptien[a-z]*|egyptian"},"intents":{"rec":"recommand[a-z]*|conseil[a-z]*|amelior[a-z]*|recommend[a-z]*|improve","law5":"sandbox[a-z]*|innovation|incubation|experimentation|mfc","law4":"protection|recours|reclamation[a-z]*|mediation|complaints?","law2":"supervision|controle|regulateurs?|autorites?|supervis[a-z]*","law1":"agrement[a-z]*|licen[cs]es?|autorisations?","law3":"crypto[a-z]*|mica|bitcoin|stablecoins?|42 25","law0":"defi|statut|lois?|juridique|reglementation|regulation|legal","gender":"ecart homme[a-z]*|ecart femme[a-z]*|genre|gender|parite|inegalite[a-z]*|hommes et femmes|femmes et hommes","women":"femmes?|women|female","men":"hommes?|men|male","merchant":"marchand[a-z]*|commerc[a-z]*|merchant[a-z]*|achats?|magasins?","enabled":"comptes? (?:utilisables? )?numerique[a-z]*|comptes? digital[a-z]*|digitally enabled","inactive":"inact[a-z]*|dormant[a-z]*","mobile":"mobile money|argent mobile|monnaie mobile","phone":"smartphones?|telephones?","internet":"internet|connectivite|connectivity","pay":"paiements? (?:numeriques? )?emis(?! ou)|made a payment","digital":"paiements?|payments?|transactions?|payer","account":"comptes?|accounts?|bancarisation|inclusion","profile":"comment|how|situation|bilan|profil|performance|classement|mieux|meilleur[a-z]*|best|leading|compare[a-z]*|comparaison"}}}</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('dataset').textContent);
+const {sources,country,cases,recs,findex}=D;
+const names={MAR:'Maroc',FRA:'France',NGA:'Nigéria',EGY:'Égypte'};
+const codes=Object.keys(names);
+const geoNames={Morocco:'MAR',France:'FRA',Nigeria:'NGA',Egypt:'EGY'};
+const sections=['Carte','Cadres','Indicateurs','Cas pratiques','Feuille de route','Sources'];
+const columnNames=['Statut juridique','Agrément','Supervision','Crypto-actifs','Protection','Innovation'];
+const short={
+  MAR:['Paiements et crowdfunding','Agrément par activité','BAM · AMMC','Usage restreint · projet 42.25','Médiation bancaire','Accompagnement MFC'],
+  FRA:['Paiements et MiCA','Paiements ACPR · crypto MiCA','ACPR · AMF','MiCA en vigueur','Liste et médiation AMF','Pilote DLT'],
+  NGA:['Paiements et investissement','Licences CBN · parcours SEC','CBN · SEC','SEC · 3 enregistrements en décembre','Recours auprès du CBN','Sandbox CBN · incubation SEC'],
+  EGY:['Fintech non bancaire (loi 5/2022)','Paiements CBE · fintech FRA','CBE · FRA','Interdiction de fait','Réclamation CBE · signalement FRA','Sandbox CBE']
+};
+const synthesis=[
+  'Pour qualifier un service DeFi, la comparaison commence par les fonctions exercées et les intermédiaires qui les contrôlent.',
+  'Le type d’activité détermine le parcours. L’admission à l’incubation SEC et l’autorisation complète sont deux étapes distinctes.',
+  'Les services hybrides de paiement et d’investissement posent une question de coordination entre autorités.',
+  'L’avant-projet marocain coexiste avec des restrictions. La France applique MiCA, le Nigéria enregistre des plateformes et l’OCDE relève une interdiction de fait en Égypte.',
+  'Les recours diffèrent selon le type de prestataire, le client et le litige.',
+  'L’accompagnement du MFC, l’essai supervisé des banques centrales et le pilote européen DLT couvrent des besoins différents.'
+];
+/* Lecture qualitative de chaque cellule, dérivée des statuts documentés */
+const tier={
+  MAR:['partiel','ok','ok','risk','ok','partiel'],
+  FRA:['ok','ok','ok','ok','ok','ok'],
+  NGA:['partiel','ok','ok','ok','ok','ok'],
+  EGY:['partiel','ok','ok','risk','ok','ok']
+};
+const tierLabel={ok:'Cadre opérationnel',partiel:'Cadre partiel',risk:'Restrictif ou en projet'};
+const recTitles=['Orienter les demandes d’agrément','Tester les paiements sous supervision','Vérifier les autorisations et les recours','Préciser les responsabilités en DeFi'];
+const references=[
+  [['maBank'],['frPay'],['ngPay'],['egPay']],
+  [['maAlert','maDraft'],['frMica','frAmf'],['ngFull','ngCoord'],['egLaw','egAlert','maOecd']],
+  [['maBank','maDraft'],['frMica'],['ngCoord'],['egPay','egFra','egAlert']]
+];
+const metricGroups=[['Accès',['account','enabled','mobile','inactive']],['Paiements',['digital','pay','merchant']],['Inclusion',['women','men','gender']],['Connectivité',['internet','phone']]];
+const mapMetrics=Object.keys(findex.metrics).filter(m=>!['gender','inactive'].includes(m));
+
+const lineArt={
+  law:'M12 3v18m-5 0h10M3 7l9-2 9 2M5 7l-4 8q4 4 8 0L5 7m14 0-4 8q4 4 8 0l-4-8M1 15h8m6 0h8',
+  license:'M3 3h18v13h-4M9 16H3V3m4 4h10M7 11h3m4 4-1 6 3-2 3 2-1-6m1-2a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  bank:'M2 9h20L12 3 2 9Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20',
+  chain:'M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3m3 4a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3',
+  shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6L12 2Zm-4 10 3 3 5-6',
+  lab:'M8 2h8m-6 0v7L3 20q0 2 2 2h14q2 0 2-2L14 9V2M7 14h10',
+  data:'M3 5a9 3 0 1 0 18 0 9 3 0 1 0-18 0v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
+  report:'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h6',
+  alert:'M12 3 1 21h22L12 3Zm0 6v5m0 3v.5',
+  wallet:'M3 7h18v14H3V5l15-3v5m3 5h-6v4h6',
+  card:'M2 5h20v14H2ZM2 10h20M6 15h4',
+  people:'M12 22v-2a5 5 0 0 0-10 0v2M7 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 4a4 4 0 0 1 0 8m0 3q6 0 6 7',
+  phone:'M6 2h12v20H6ZM10 18h4',
+  globe:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0Zm0 0h20M12 2q-9 10 0 20 9-10 0-20',
+  graph:'M3 3v18h18M7 17v-4m6 4V7m6 10V4',
+  clock:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0Zm10-6v6l4 2',
+  down:'M12 4v12m-5-5 5 5 5-5M5 20h14',
+  search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 5 5',
+  moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z',
+  play:'M7 4v16l13-8Z',
+  pause:'M8 5v14M16 5v14',
+  present:'M3 4h18v12H3ZM12 16v4m-4 0h8',
+  arrow:'M5 12h14m-6-6 6 6-6 6',
+  swap:'M4 8h15l-4-4m5 12H5l4 4',
+  code:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',
+  ext:'M14 4h6v6m0-6-9 9M10 6H4v14h14v-6',
+  grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z'
+};
+const icon=(k,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="${k==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${lineArt[k]}"/></svg>`;
+const topics=['law','license','bank','chain','shield','lab'];
+const metricIcon={account:'wallet',digital:'card',merchant:'card',gender:'people',enabled:'wallet',mobile:'phone',inactive:'clock',pay:'card',women:'people',men:'people',internet:'globe',phone:'phone'};
+const sourceTypes={
+  law:['maBank','maDraft','frMica','ngIsa','egFra','ngDraft'],license:['maCrowd','frPay','frAmf','egPay','ngFull'],bank:['ngPay','ngCoord'],
+  lab:['maHub','frPilot','ngArip','ngSand','egSand'],shield:['maMed','frProtect','ngProtect','egProtect','egReport'],
+  alert:['maAlert','egAlert'],data:['wbRaw','wb','wbLicense','wbBook','wbMethod'],graph:['maOecd']
+};
+const sourceIcon=id=>icon(Object.keys(sourceTypes).find(k=>sourceTypes[k].includes(id))||'report');
+
+/* ---------- State ---------- */
+const state={section:0,focus:'MAR',present:false,
+  map:{metric:'account',year:2024,playing:false},
+  law:{view:'matrix',axis:3,filter:'all',a:'MAR',b:'NGA'},
+  ind:{view:'trend',metric:'digital',year:2024,mode:'level',hidden:[]},
+  scenario:1,rec:0,src:{group:'all',q:''}};
+try{const h=new URLSearchParams(location.hash.slice(1));const s=Number(h.get('s'));if(s>=0&&s<sections.length)state.section=s;if(names[h.get('c')])state.focus=h.get('c');}catch(e){}
+try{const t=localStorage.getItem('fd-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fr=(n,u='%')=>n==null?'n. d.':nf.format(n)+' '+(u==='pts'?'pts':u);
+const signed=(n,u='pts')=>n==null?'n. d.':Math.abs(n)<0.05?'0,0 pt':(n>0?'+':'−')+nf.format(Math.abs(n))+' '+u;
+const val=(c,y,m)=>findex.values[c]?.[y]?.[m]??null;
+const unitOf=m=>findex.metrics[m][2];
+const fmt=(v,m)=>unitOf(m)==='pts'?signed(v):fr(v);
+const col=c=>`var(--c-${c})`;
+const yearsFor=m=>findex.years.filter(y=>codes.some(c=>val(c,y,m)!=null));
+const groupOf=id=>({ma:'MAR',fr:'FRA',ng:'NGA',eg:'EGY'})[id.slice(0,2)]||null;
+const nm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function secHead(i,title,desc,actions=''){
+  return `<header class="sec-head"><div><p class="kicker"><span>${String(i+1).padStart(2,'0')}</span>${esc(sections[i])}</p><h2>${title}</h2>${desc?`<p class="lede">${desc}</p>`:''}</div>${actions?`<div class="sec-actions">${actions}</div>`:''}</header>`;
+}
+const seg=(act,items,cur)=>`<div class="seg" role="group">${items.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
+const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`;
+const sel=(field,label,items,cur)=>`<label class="field"><span>${label}</span><select data-field="${field}">${items.map(it=>it.group?`<optgroup label="${esc(it.group)}">${it.items.map(([v,l])=>opt(v,l,cur)).join('')}</optgroup>`:opt(it[0],it[1],cur)).join('')}</select></label>`;
+const exportBtn=(k,l)=>`<button type="button" class="ghost" data-act="export" data-v="${k}">${icon('down')}${l}</button>`;
+function srcItem(id){const [a,t,u]=sources[id];return `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${sourceIcon(id)}<span><b>${esc(t)}</b><small>${esc(a)}</small></span>${icon('ext','ic ext')}</a></li>`;}
+const srcList=ids=>`<ul class="srcs">${ids.map(srcItem).join('')}</ul>`;
+const byline=ids=>`<div class="byline">${ids.map(id=>{const [o,t,u]=sources[id];return `<a href="${esc(u)}" title="${esc(t)}" target="_blank" rel="noopener noreferrer">${sourceIcon(id)}${esc(o)}</a>`}).join('')}</div>`;
+function countryMark(code,cls='sil'){
+  const key=Object.keys(geoNames).find(n=>geoNames[n]===code);
+  const parts=D.map[key];const pts=parts.flat();
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>-p[1]);
+  const L=Math.min(...xs),T=Math.min(...ys);
+  const d=parts.map(r=>'M'+r.map(([x,y])=>x+','+(-y)).join('L')+'Z').join('');
+  return `<svg class="${cls}" style="--cc:${col(code)}" aria-hidden="true" viewBox="${L} ${T} ${Math.max(...xs)-L} ${Math.max(...ys)-T}"><path fill="currentColor" d="${d}"/></svg>`;
+}
+function countUp(el,to,u='%'){
+  if(!el)return;
+  if(to==null){el.textContent='n. d.';el._v=null;return;}
+  const from=el._v??0;el._v=to;
+  if(reduced){el.textContent=u==='pts'?signed(to):fr(to,u);return;}
+  const t0=performance.now(),dur=700;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=from+(to-from)*e;el.textContent=u==='pts'?signed(v):fr(v,u);if(k<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+const tip=$('#tip');
+function showTip(html,x,y){tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-10,x+16)+'px';tip.style.top=Math.max(10,y-h-12)+'px';}
+const hideTip=()=>tip.classList.remove('on');
+
+/* ---------- Hero ---------- */
+function spark(c,m){
+  const W=160,H=38,pts=findex.years.map(y=>[y,val(c,y,m)]).filter(p=>p[1]!=null);
+  if(!pts.length)return '';
+  const x=y=>4+(y-2011)/13*(W-8),yy=v=>H-4-(v/100)*(H-8);
+  const d='M'+pts.map(([a,b])=>x(a).toFixed(1)+','+yy(b).toFixed(1)).join('L');
+  const area=d+`L${x(pts.at(-1)[0]).toFixed(1)},${H}L${x(pts[0][0]).toFixed(1)},${H}Z`;
+  const [ly,lv]=pts.at(-1);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${area}"/><path d="${d}" vector-effect="non-scaling-stroke"/><circle cx="${x(ly)}" cy="${yy(lv)}" r="3"/></svg>`;
+}
+function renderHero(){
+  $('#pulses').innerHTML=codes.map(c=>{
+    const a=val(c,2024,'account');const first=findex.years.find(y=>val(c,y,'account')!=null);
+    return `<button class="pulse${state.focus===c?' on':''}" data-act="focus" data-v="${c}" aria-pressed="${state.focus===c}" style="--cc:${col(c)}" aria-label="Suivre ${names[c]}">
+      <span class="pulse-top">${countryMark(c)}<span><b>${names[c]}</b><small>${c}</small></span></span>
+      <span class="pulse-num" data-count="${a}">${fr(a)}</span>
+      <span class="pulse-lbl">des adultes ont un compte en 2024 · série depuis ${first}</span>
+      ${spark(c,'account')}
+      <span class="pulse-chip t-${tier[c][3]}"><i></i>Crypto : ${esc(short[c][3])}</span></button>`;
+  }).join('');
+}
+
+/* ---------- Nav ---------- */
+const nav=$('#nav'),main=$('#main');
+function renderNav(){
+  nav.innerHTML=`<div class="wrap nav-in"><div class="tabs">${sections.map((l,i)=>`<button type="button" data-act="section" data-v="${i}" aria-current="${state.section===i?'page':'false'}"><span>${String(i+1).padStart(2,'0')}</span>${l}</button>`).join('')}</div>
+  <div class="nav-focus" role="group" aria-label="Pays suivi"><span>Focus</span>${codes.map(c=>`<button type="button" data-act="focus" data-v="${c}" aria-pressed="${state.focus===c}" title="${names[c]}" style="--cc:${col(c)}">${c}</button>`).join('')}</div></div>`;
+  $('#pbar-l').textContent=`${state.section+1} / ${sections.length} · ${sections[state.section]}`;
+}
+
+/* ---------- 01 Carte ---------- */
+const X=lon=>(lon+22)*11,Y=lat=>(55-lat)*12.4;
+const shapes=Object.entries(D.map).map(([k,parts])=>[geoNames[k]||null,parts.map(r=>'M'+r.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join('L')+'Z').join('')]);
+const anchors={MAR:[-6,32,-12,30],FRA:[2,46,11,47],NGA:[8,9,16,9],EGY:[30,27,23,23]};
+const ramps={light:[[214,236,231],[63,143,163],[11,42,74]],dark:[[32,62,76],[44,138,150],[160,236,214]]};
+function heat(v){
+  if(v==null)return 'url(#absent)';
+  const r=ramps[document.documentElement.dataset.theme==='dark'?'dark':'light'],t=Math.max(0,Math.min(1,v/100));
+  const [a,b,k]=t<.5?[r[0],r[1],t*2]:[r[1],r[2],(t-.5)*2];
+  return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')})`;
+}
+function rampCss(){const r=ramps[document.documentElement.dataset.theme==='dark'?'dark':'light'];return `linear-gradient(90deg,${r.map(c=>`rgb(${c})`).join(',')})`;}
+function atlas(){
+  const m=state.map.metric;
+  const back=shapes.filter(s=>!s[0]).map(s=>`<path d="${s[1]}"/>`).join('');
+  const front=codes.map(c=>{
+    const [lon,lat,lx,ly]=anchors[c],left=lx<lon,d=shapes.find(s=>s[0]===c)[1];
+    return `<g class="cty" id="mg-${c}" data-act="focus" data-v="${c}" role="button" tabindex="0" style="--cc:${col(c)}">
+      <path class="shape" d="${d}"/><path class="lead" d="M${X(lon)},${Y(lat)}L${X(lx)},${Y(ly)}"/>
+      <circle class="ring" cx="${X(lon)}" cy="${Y(lat)}" r="13"/><circle class="pin" cx="${X(lon)}" cy="${Y(lat)}" r="4.5"/>
+      <text class="nm" x="${X(lx)}" y="${Y(ly)-6}" text-anchor="${left?'end':'start'}">${names[c]}</text>
+      <text class="amount" x="${X(lx)}" y="${Y(ly)+20}" text-anchor="${left?'end':'start'}"></text></g>`;
+  }).join('');
+  return secHead(0,'Accès et usages financiers','Choisissez un indicateur, puis lancez la lecture pour voir les vagues Findex défiler de 2011 à 2024.',exportBtn('map','CSV'))
+  +`<div class="sec-body"><div class="atlas"><div class="panel land">
+    <div class="metric-chips" role="group" aria-label="Indicateur">${mapMetrics.map(k=>`<button type="button" class="chip" data-act="map-metric" data-v="${k}" aria-pressed="${k===m}">${esc(findex.metrics[k][0])}</button>`).join('')}</div>
+    <svg id="map-svg" viewBox="0 0 740 675" role="img" aria-label="Carte comparative"><defs><pattern id="absent" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--land)"/><path d="M0 7L7 0" stroke="var(--muted)" stroke-width="1"/></pattern></defs><g class="back">${back}</g>${front}</svg>
+    <div class="legend">0 %<span class="ramp" style="background:${rampCss()}"></span>100 %<span class="na"></span>n. d.</div>
+    <div class="scrub"><button type="button" class="play" data-act="play" id="play" aria-label="Lancer la lecture">${icon('play')}</button>
+      <div class="years" id="years">${findex.years.map(y=>`<button type="button" class="yr" data-act="map-year" data-v="${y}">${y}</button>`).join('')}</div></div>
+  </div>
+  <aside class="side" id="map-side" aria-live="polite">
+    <p class="ctx" id="ms-ctx"></p><h3 id="ms-name"></h3><p class="big" id="ms-big">–</p><p class="muted" id="ms-rank"></p>
+    <div class="race" id="race">${codes.map(c=>`<button type="button" class="race-row" id="rk-${c}" data-act="focus" data-v="${c}" style="--cc:${col(c)}"><span class="dot"></span><span class="nm">${names[c]}</span><span class="bar"><span></span></span><b></b></button>`).join('')}</div>
+    <p class="muted" id="ms-def"></p>
+    <button type="button" class="link" data-act="explore">Explorer la série complète ${icon('arrow')}</button>
+  </aside></div>
+  <div class="map-foot"><span>Taux estimés sur les adultes de 15 ans et plus. Les petits écarts peuvent tenir à l’échantillonnage.</span><span><a href="${esc(sources.wb[2])}" target="_blank" rel="noopener">Global Findex ↗</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth ↗</a></span></div></div>`;
+}
+function updateMap(){
+  if(!$('#map-svg'))return;
+  const {metric:m,year:y}=state.map,yrs=yearsFor(m);
+  const vals=codes.map(c=>[c,val(c,y,m)]);
+  const sorted=[...vals].sort((a,b)=>(b[1]??-1)-(a[1]??-1));
+  vals.forEach(([c,v])=>{
+    const g=$('#mg-'+c);g.querySelector('.shape').style.fill=heat(v);
+    g.querySelector('.amount').textContent=fr(v);g.classList.toggle('on',c===state.focus);
+    g.setAttribute('aria-label',`${names[c]} · ${fr(v)}`);
+  });
+  sorted.forEach(([c,v],i)=>{const r=$('#rk-'+c);r.style.transform=`translateY(${i*44}px)`;r.querySelector('.bar span').style.width=(v??0)+'%';r.querySelector('b').textContent=fr(v);r.setAttribute('aria-pressed',c===state.focus);});
+  document.querySelectorAll('.yr').forEach(b=>{const yy=Number(b.dataset.v);b.disabled=!yrs.includes(yy);b.setAttribute('aria-pressed',yy===y);});
+  $('#years').style.setProperty('--p',findex.years.indexOf(y)/(findex.years.length-1));
+  document.querySelectorAll('[data-act=map-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
+  const c=state.focus,v=val(c,y,m),rank=sorted.filter(s=>s[1]!=null).findIndex(s=>s[0]===c)+1,n=sorted.filter(s=>s[1]!=null).length;
+  const prior=yrs.filter(t=>t<y&&val(c,t,m)!=null).at(-1);
+  $('#map-side').style.setProperty('--cc',col(c));
+  $('#ms-ctx').textContent=`${findex.metrics[m][0]} · ${y}`;
+  $('#ms-name').textContent=names[c];
+  countUp($('#ms-big'),v);
+  $('#ms-rank').textContent=v==null?'Aucune valeur publiée pour cette vague':`${rank===1?'1er':rank+'e'} sur ${n} pays renseignés`+(prior?` · ${signed(v-val(c,prior,m))} depuis ${prior}`:'');
+  $('#ms-def').textContent=findex.metrics[m][1];
+}
+let timer=null;
+function stopPlay(){clearInterval(timer);timer=null;state.map.playing=false;const p=$('#play');if(p){p.innerHTML=icon('play');p.setAttribute('aria-label','Lancer la lecture');}}
+function togglePlay(){
+  if(state.map.playing)return stopPlay();
+  const yrs=yearsFor(state.map.metric);let i=yrs.indexOf(state.map.year);
+  if(i<0||i===yrs.length-1)i=0;else i++;
+  state.map.playing=true;$('#play').innerHTML=icon('pause');$('#play').setAttribute('aria-label','Mettre en pause');
+  const tick=()=>{state.map.year=yrs[i];updateMap();i++;if(i>=yrs.length)stopPlay();};
+  tick();if(state.map.playing)timer=setInterval(tick,1400);
+}
+
+/* ---------- 02 Cadres ---------- */
+function lawDetail(){
+  const c=state.focus,i=state.law.axis,[title,text,status,ids]=country[c][i],t=tier[c][i];
+  const sentences=text.split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
+  const other=codes.filter(k=>k!==c).find(k=>tier[k][i]!==t)||codes.find(k=>k!==c);
+  return `<div style="--cc:${col(c)}"><p class="ctx"><i></i>${names[c]} · ${columnNames[i]}</p><h3>${esc(title)}</h3>
+    <div class="chips-row"><span class="pill t-${t}"><i></i>${tierLabel[t]}</span><span class="pill">${esc(status)}</span></div>
+    <div class="prose">${sentences.map(s=>`<p>${esc(s)}</p>`).join('')}</div>
+    <h4>Références</h4>${srcList(ids)}
+    <div class="synth"><b>Lecture transversale</b><p>${esc(synthesis[i])}</p></div>
+    <button type="button" class="ghost" data-act="duel-with" data-v="${other}">${icon('swap')}Comparer ${names[c]} et ${names[other]}</button></div>`;
+}
+function footprint(){
+  return `<div class="panel print-strip"><h3>Empreinte réglementaire</h3><p class="note">Chaque bloc correspond à un critère, dans l’ordre de la matrice. Cliquez pour ouvrir le détail.</p>
+  <div class="fp">${codes.map(c=>{const n={ok:0,partiel:0,risk:0};tier[c].forEach(t=>n[t]++);
+    return `<div class="fp-c" style="--cc:${col(c)}"><header>${countryMark(c)}${names[c]}</header><div class="fp-cells">${tier[c].map((t,i)=>`<button type="button" class="t-${t}" data-act="cell" data-v="${c}:${i}" title="${columnNames[i]} · ${tierLabel[t]}" aria-label="${names[c]}, ${columnNames[i]} : ${tierLabel[t]}" aria-pressed="${state.focus===c&&state.law.axis===i}"></button>`).join('')}</div>
+    <small>${n.ok} opérationnel${n.ok>1?'s':''} · ${n.partiel} partiel${n.partiel>1?'s':''} · ${n.risk} restrictif${n.risk>1?'s':''}</small></div>`;}).join('')}</div></div>`;
+}
+function duelSide(c,i){const [title,text,,ids]=country[c][i],t=tier[c][i];
+  return `<div class="duel-side" style="--cc:${col(c)}"><span class="pill t-${t}"><i></i>${tierLabel[t]}</span><h4>${esc(title)}</h4><p>${esc(text)}</p><details><summary>${ids.length} référence${ids.length>1?'s':''}</summary>${srcList(ids)}</details></div>`;}
+function duel(){
+  const {a,b,axis}=state.law,opts=Object.entries(names),same=columnNames.filter((_,i)=>tier[a][i]===tier[b][i]).length;
+  return `<div class="panel duel-bar">${sel('law.a','Pays A',opts,a)}<button type="button" class="swap" data-act="duel-swap" aria-label="Inverser les pays">${icon('swap')}</button>${sel('law.b','Pays B',opts,b)}
+    <p class="note"><b>${same}</b> / 6 critères au même niveau</p></div>
+    <div class="duel">${columnNames.map((label,i)=>`<div class="duel-row${i===axis?' hl':''}">${duelSide(a,i)}<div class="duel-mid">${icon(topics[i])}<b>${label}</b><small>${tier[a][i]===tier[b][i]?'même niveau':'niveaux différents'}</small></div>${duelSide(b,i)}</div>`).join('')}</div>`;
+}
+function law(){
+  const L=state.law;
+  const actions=seg('law-view',[['matrix','Matrice'],['duel','Duel']],L.view)+exportBtn('law','CSV');
+  let body;
+  if(L.view==='matrix'){
+    const counts={all:24,ok:0,partiel:0,risk:0};codes.forEach(c=>tier[c].forEach(t=>counts[t]++));
+    body=`<div class="filters">${[['all','Tous'],['ok',tierLabel.ok],['partiel',tierLabel.partiel],['risk',tierLabel.risk]].map(([k,l])=>`<button type="button" class="chip t-${k}" data-act="law-filter" data-v="${k}" aria-pressed="${L.filter===k}">${k!=='all'?'<i></i>':''}${l}<em>${counts[k]}</em></button>`).join('')}<span class="note">Lecture qualitative tirée des statuts documentés, pas une notation officielle.</span></div>
+    <div class="law-grid"><div class="panel mx-wrap"><div class="mx" role="grid" aria-label="Matrice réglementaire">
+      <div class="mx-h corner">Critère</div>${codes.map(c=>`<div class="mx-h${c===state.focus?' focus':''}" style="--cc:${col(c)}">${countryMark(c)}${names[c]}</div>`).join('')}
+      ${columnNames.map((label,i)=>`<div class="mx-r">${icon(topics[i])}<span>${label}</span></div>${codes.map((c,j)=>{const t=tier[c][i],dim=L.filter!=='all'&&L.filter!==t;
+        return `<button type="button" class="mx-cell t-${t}${dim?' dim':''}" data-act="cell" data-v="${c}:${i}" data-r="${i}" data-c="${j}" aria-pressed="${state.focus===c&&L.axis===i}" aria-label="${label}, ${names[c]} : ${esc(short[c][i])}, ${tierLabel[t]}"><span class="cell-t">${esc(short[c][i])}</span><span class="cell-s">${tierLabel[t]}</span></button>`}).join('')}`).join('')}
+    </div></div><aside class="panel detail" id="law-detail" aria-live="polite">${lawDetail()}</aside></div>${footprint()}`;
+  }else body=duel();
+  return secHead(1,'Cadres réglementaires','Six critères, quatre pays. Cliquez une cellule, ou déplacez-vous avec les flèches du clavier.',actions)+`<div class="sec-body">${body}</div>`;
+}
+function selectCell(c,i){
+  state.law.axis=i;
+  if(c!==state.focus){setFocus(c,true);return;}
+  document.querySelectorAll('[data-act=cell]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===`${c}:${i}`));
+  const d=$('#law-detail');if(d){d.innerHTML=lawDetail();if(matchMedia('(max-width:1100px)').matches)d.scrollIntoView({block:'nearest',behavior:'smooth'});}
+}
+
+/* ---------- 03 Indicateurs ---------- */
+let trendMeta=null;
+function trendChart(m){
+  const W=780,H=380,l=44,r=130,t=20,b=36,u=unitOf(m);
+  const vis=codes.filter(c=>!state.ind.hidden.includes(c));
+  if(!vis.length)return '<p class="hint">Activez au moins un pays dans la légende.</p>';
+  const all=codes.flatMap(c=>findex.years.map(y=>val(c,y,m))).filter(v=>v!=null);
+  let y0=0,y1=100,st=25;
+  if(u==='pts'){y0=Math.min(0,Math.floor(Math.min(...all)/5)*5);y1=Math.max(10,Math.ceil(Math.max(...all)/5)*5);st=5;}
+  const xs=y=>l+(y-2011)/13*(W-l-r),ys=v=>t+(1-(v-y0)/(y1-y0))*(H-t-b);
+  let g='';for(let v=y0;v<=y1+.001;v+=st)g+=`<line x1="${l}" x2="${W-r+10}" y1="${ys(v)}" y2="${ys(v)}"${v===0&&u==='pts'?' class="zero"':''}/><text x="${l-8}" y="${ys(v)+4}" text-anchor="end">${v}${u==='pts'?'':' %'}</text>`;
+  const xt=findex.years.map(y=>`<text x="${xs(y)}" y="${H-10}" text-anchor="middle">${y}</text>`).join('');
+  const labels=[];
+  const lines=vis.map(c=>{
+    const pts=findex.years.map((y,k)=>[y,val(c,y,m),k]).filter(p=>p[1]!=null);
+    const f=c===state.focus?' focus':'';let s='';
+    for(let k=1;k<pts.length;k++){const [ya,va,ka]=pts[k-1],[yb,vb,kb]=pts[k];s+=`<path class="seg${kb-ka>1?' gap':''}${f}" pathLength="1" d="M${xs(ya)},${ys(va)}L${xs(yb)},${ys(vb)}"/>`;}
+    s+=pts.map(([y,v])=>`<circle class="pt${f}" cx="${xs(y)}" cy="${ys(v)}" r="${f?5.5:4}"/>`).join('');
+    if(pts.length)labels.push({c,y:ys(pts.at(-1)[1]),x:xs(pts.at(-1)[0]),v:pts.at(-1)[1]});
+    return `<g style="--cc:${col(c)}">${s}</g>`;
+  }).join('');
+  labels.sort((a,b)=>a.y-b.y);for(let k=1;k<labels.length;k++)if(labels[k].y-labels[k-1].y<18)labels[k].y=labels[k-1].y+18;
+  const lab=labels.map(o=>`<text class="lab" style="--cc:${col(o.c)}" x="${o.x+12}" y="${o.y+4}">${names[o.c]} <tspan>${fmt(o.v,m)}</tspan></text>`).join('');
+  trendMeta={W,l,r,t,b,H,m,xs};
+  return `<svg class="chart trend" id="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de l’indicateur par pays"><g class="grid">${g}</g>${xt}<line class="guide" id="guide" y1="${t}" y2="${H-b}"/>${lines}${lab}<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="transparent" id="hover"/></svg>`;
+}
+function rankChart(m,y){
+  const u=unitOf(m),mode=state.ind.mode,base=state.focus,bv=val(base,y,m);
+  if(mode==='delta'&&bv==null)return `<p class="hint">${names[base]} n’a pas de valeur en ${y} pour cet indicateur. Choisissez un autre pays focus ou une autre vague.</p>`;
+  const rows=codes.filter(c=>!state.ind.hidden.includes(c)).map(c=>{const v=val(c,y,m);return [c,mode==='delta'?(v==null?null:v-bv):v];}).sort((a,b)=>(b[1]??-999)-(a[1]??-999));
+  const sg=mode==='delta'||u==='pts';
+  const ext=sg?Math.max(10,Math.ceil(Math.max(...rows.map(r=>Math.abs(r[1]??0)))/10)*10):100;
+  const pos=v=>sg?(v+ext)/(2*ext)*100:v;
+  const ticks=sg?[-ext,-ext/2,0,ext/2,ext]:[0,25,50,75,100];
+  return `<div class="rank">${rows.map(([c,v])=>{const p=v==null?0:pos(v);const l0=sg?Math.min(50,p):0,w=sg?Math.abs(p-50):p;
+    return `<div class="rrow${c===base?' base':''}" style="--cc:${col(c)}"><span class="rn">${countryMark(c)}${names[c]}</span><span class="rtrack${sg?' mid':''}">${v==null?'<em>n. d.</em>':`<span class="rbar" style="left:${l0}%;width:${w}%;--o:${sg&&p<50?'right':'left'}"></span><span class="rdot" style="left:${p}%"></span>`}</span><b>${sg?signed(v):fr(v)}</b></div>`;}).join('')}</div>
+    <div class="ticks"><span></span><div>${ticks.map(n=>`<span>${n}</span>`).join('')}</div><span></span></div>`;
+}
+function genderChart(y){
+  return `<div class="g-legend"><span><i style="background:var(--g-w)"></i>Femmes</span><span><i style="background:var(--g-m)"></i>Hommes</span><span>Taux de détention d’un compte, % des adultes</span></div>
+  <div class="dumb">${codes.map(c=>{const w=val(c,y,'women'),mm=val(c,y,'men'),g=val(c,y,'gender');
+    const body=w==null||mm==null?'<em class="na" style="position:absolute;left:8px;top:7px">n. d.</em>':`<span class="dline" style="left:${Math.min(w,mm)}%;width:${Math.abs(w-mm)}%"></span><span class="ddot w" style="left:${w}%" title="Femmes ${fr(w)}"></span><span class="ddot m" style="left:${mm}%" title="Hommes ${fr(mm)}"></span>`;
+    return `<div class="drow${c===state.focus?' base':''}" style="--cc:${col(c)}"><span class="rn">${countryMark(c)}${names[c]}</span><span class="dtrack">${body}</span><b>${signed(g)}<small>écart H − F</small></b></div>`;}).join('')}</div>
+  <div class="ticks" style="grid-template-columns:120px minmax(0,1fr) 92px"><span></span><div>${[0,25,50,75,100].map(n=>`<span>${n}</span>`).join('')}</div><span></span></div>`;
+}
+function dataTable(y){
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Indicateur · ${y}</th>${codes.map(c=>`<th class="${c===state.focus?'focus':''}" style="--cc:${col(c)};text-align:right"><div style="justify-content:flex-end">${countryMark(c)}${names[c]}</div></th>`).join('')}</tr></thead>
+  <tbody>${metricGroups.flatMap(([,ks])=>ks).map(k=>`<tr><th><button type="button" data-act="ind-metric" data-v="${k}">${icon(metricIcon[k])}${esc(findex.metrics[k][0])}</button></th>${codes.map(c=>{const v=val(c,y,k);return `<td class="${c===state.focus?'focus':''}" style="--cc:${col(c)};--w:${unitOf(k)==='pts'||v==null?0:v}"><span>${v==null?'<span class="na">n. d.</span>':fmt(v,k)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function kpi(){
+  const I=state.ind,c=state.focus;
+  const m=I.view==='gender'?'gender':I.view==='table'?'account':I.metric;
+  const yrs=findex.years.filter(y=>val(c,y,m)!=null);
+  const y=I.view==='trend'?(yrs.at(-1)??2024):I.year;
+  const v=val(c,y,m),prev=yrs.filter(t=>t<y).at(-1),first=yrs[0];
+  const ranked=codes.map(k=>[k,val(k,y,m)]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
+  const rank=ranked.findIndex(r=>r[0]===c)+1,lead=ranked[0];
+  const ch=(a,b)=>{if(a==null||b==null)return 'n. d.';const d=a-b;return `<span class="${(m==='gender'||m==='inactive')?(d>0?'down':'up'):(d>0?'up':'down')}">${signed(d)}</span>`;};
+  const ins=findex.insights[m]?.[2024];
+  return `<div style="--cc:${col(c)}"><p class="ctx"><i></i>Focus · ${names[c]}</p>
+    <p class="kbig"${v!=null?` data-count="${v}" data-unit="${unitOf(m)}"`:''}>${fmt(v,m)}</p>
+    <p class="ksub">${esc(findex.metrics[m][0])} · ${y}</p>
+    <dl class="kdl">
+      <div><dt>Rang</dt><dd>${rank?`${rank} / ${ranked.length}`:'n. d.'}</dd></div>
+      <div><dt>${prev?`Depuis ${prev}`:'Vague précédente'}</dt><dd>${prev?ch(v,val(c,prev,m)):'n. d.'}</dd></div>
+      ${first&&first!==y&&first!==prev?`<div><dt>Depuis ${first}</dt><dd>${ch(v,val(c,first,m))}</dd></div>`:''}
+      <div><dt>Écart au premier${lead?` (${names[lead[0]]})`:''}</dt><dd>${lead&&v!=null?signed(v-lead[1]):'n. d.'}</dd></div>
+    </dl>
+    ${ins?`<div class="synth"><b>Lecture 2024</b><p>${esc(ins)}</p></div>`:''}
+    <div class="kpi-switch" role="group" aria-label="Changer de pays focus">${codes.map(k=>`<button type="button" data-act="focus" data-v="${k}" aria-pressed="${k===c}" style="--cc:${col(k)}">${k}</button>`).join('')}</div></div>`;
+}
+function ind(){
+  const I=state.ind,m=I.metric,[name,def]=findex.metrics[m];
+  const views=[['trend','Trajectoires'],['rank','Classement'],['gender','Femmes · hommes'],['table','Tableau']];
+  const yrs=I.view==='rank'?yearsFor(m):I.view==='gender'?yearsFor('women'):findex.years;
+  if(I.view!=='trend'&&!yrs.includes(I.year))I.year=yrs.at(-1)??2024;
+  const controls=[seg('ind-view',views,I.view)];
+  if(['trend','rank'].includes(I.view))controls.push(sel('ind.metric','Indicateur',metricGroups.map(([g,ks])=>({group:g,items:ks.map(k=>[k,findex.metrics[k][0]])})),m));
+  if(I.view!=='trend')controls.push(sel('ind.year','Vague',yrs.map(y=>[y,y]),I.year));
+  if(I.view==='rank')controls.push(seg('ind-mode',[['level','Valeur'],['delta',`Écart à ${names[state.focus]}`]],I.mode));
+  const legend=['trend','rank'].includes(I.view)?`<div class="legend-chips">${codes.map(c=>`<button type="button" class="lchip" data-act="ind-toggle" data-v="${c}" aria-pressed="${!I.hidden.includes(c)}" style="--cc:${col(c)}"><i></i>${names[c]}</button>`).join('')}</div>`:'';
+  const head={trend:[name,def],rank:[`${name} · ${I.year}`,def],gender:[`Détention d’un compte selon le sexe · ${I.year}`,findex.metrics.gender[1]],table:[`Tous les indicateurs · ${I.year}`,'Cliquez un indicateur pour afficher sa trajectoire.']}[I.view];
+  const chart={trend:()=>trendChart(m),rank:()=>rankChart(m,I.year),gender:()=>genderChart(I.year),table:()=>dataTable(I.year)}[I.view]();
+  return secHead(2,'Indicateurs d’usage','Global Findex 2025 · Banque mondiale. Survolez le graphique pour lire chaque vague.',exportBtn('ind','CSV')+exportBtn('raw','Extrait source'))
+  +`<div class="sec-body"><div class="ind-controls">${controls.join('')}${legend}</div>
+  <div class="ind-grid"><section class="panel chart-panel"><h3>${esc(head[0])}</h3><p class="def">${esc(head[1])}</p>${chart}
+    <p class="src-line">${icon('data')}<span>n. d. = donnée indisponible dans la source · pointillés = vague manquante entre deux points</span><a href="${esc(sources.wbRaw[2])}" target="_blank" rel="noopener">Archive Findex ↗</a></p></section>
+  <aside class="panel kpi" aria-live="polite">${kpi()}</aside></div></div>`;
+}
+function bindTrend(){
+  const svg=$('#trend');if(!svg)return;
+  const hv=$('#hover'),gd=$('#guide');
+  hv.addEventListener('mousemove',e=>{
+    const {W,m,xs}=trendMeta,rc=svg.getBoundingClientRect(),x=(e.clientX-rc.left)/rc.width*W;
+    const y=findex.years.reduce((a,b)=>Math.abs(xs(b)-x)<Math.abs(xs(a)-x)?b:a);
+    gd.setAttribute('x1',xs(y));gd.setAttribute('x2',xs(y));gd.style.opacity=.35;
+    const rows=codes.filter(c=>!state.ind.hidden.includes(c)).map(c=>[c,val(c,y,m)]).sort((a,b)=>(b[1]??-999)-(a[1]??-999));
+    showTip(`<b>${y}</b>${rows.map(([c,v])=>`<div class="row" style="--cc:${col(c)}"><span><i></i>${names[c]}</span><span>${fmt(v,m)}</span></div>`).join('')}`,e.clientX,e.clientY);
+  });
+  hv.addEventListener('mouseleave',()=>{gd.style.opacity=0;hideTip();});
+}
+
+/* ---------- 04 Cas pratiques ---------- */
+const actIcons=['wallet','swap','code'];
+function practice(){
+  const s=state.scenario,[,question,axis,answers]=cases[s];
+  const order=[state.focus,...codes.filter(c=>c!==state.focus)];
+  return secHead(3,'Cas pratiques','Choisissez une activité : chaque pays y répond avec ses propres textes. Le pays focus passe en premier.')
+  +`<div class="sec-body"><div class="acts" role="group" aria-label="Activité">${cases.map(([l,,ax],i)=>`<button type="button" class="act" data-act="scenario" data-v="${i}" aria-pressed="${i===s}">${icon(actIcons[i])}<span><b>${esc(l)}</b><small>Critère clé : ${columnNames[ax]}</small></span></button>`).join('')}</div>
+  <p class="question">${esc(question)}</p>
+  <div class="routes">${order.map(c=>{const i=codes.indexOf(c),t=tier[c][axis];
+    return `<article class="route${c===state.focus?' lead':''}" style="--cc:${col(c)}"><header>${countryMark(c)}<h3>${names[c]}</h3><span class="pill t-${t}"><i></i>${tierLabel[t]}</span></header>
+    <p class="crit">${columnNames[axis]} · ${esc(short[c][axis])}</p><p class="ans">${esc(answers[i])}</p>
+    <footer>${byline(references[s][i])}<button type="button" class="link" data-act="goto-law" data-v="${c}:${axis}">Voir dans la matrice ${icon('arrow')}</button></footer></article>`;}).join('')}</div></div>`;
+}
+
+/* ---------- 05 Feuille de route ---------- */
+function roadmap(){
+  const k=state.rec,[n,title,priority,body,actor,measure,ids]=recs[k];
+  const inspired=[...new Set(ids.map(groupOf).filter(g=>g&&g!=='MAR'))];
+  return secHead(4,'Feuille de route pour le Maroc','Quatre chantiers tirés du benchmark. Cliquez une étape ou utilisez Précédent et Suivant.')
+  +`<div class="sec-body"><div class="panel road"><span class="prog" style="width:calc((100% - 88px)*${k/(recs.length-1)})"></span>${recs.map((r,i)=>`<button type="button" class="node${i<k?' past':''}" data-act="rec" data-v="${i}" aria-pressed="${i===k}"><span class="num">${r[0]}</span><span class="hz">${esc(r[2])}</span><b>${recTitles[i]}</b></button>`).join('')}</div>
+  <article class="panel rec" aria-live="polite"><div class="rec-num">${n}</div><div>
+    <span class="pill" style="--st:var(--focus)"><i></i>${esc(priority)}</span><h3>${recTitles[k]}</h3><p class="rec-sub">${esc(title)}</p>
+    <p class="rec-body">${esc(body)}</p>
+    <div class="rec-grid"><div><h4>Responsables</h4><p>${esc(actor)}</p></div><div><h4>Indicateur de suivi</h4><p>${esc(measure)}</p></div></div>
+    ${inspired.length?`<h4>S’inspire de</h4><div class="inspired">${inspired.map(c=>`<button type="button" class="lchip" data-act="focus-go" data-v="${c}" style="--cc:${col(c)}"><i></i>${names[c]}</button>`).join('')}</div>`:''}
+    <h4>Références</h4>${srcList(ids)}
+    <div class="rec-nav"><button type="button" class="ghost" data-act="rec" data-v="${k-1}"${k===0?' disabled':''}>← Précédent</button><span>${k+1} / ${recs.length}</span><button type="button" class="ghost" data-act="rec" data-v="${k+1}"${k===recs.length-1?' disabled':''}>Suivant →</button></div>
+  </div></article></div>`;
+}
+
+/* ---------- 06 Sources ---------- */
+const srcGroups=[['all','Toutes'],['ma','Maroc'],['fr','France'],['ng','Nigéria'],['eg','Égypte'],['wb','Données']];
+const inGroup=(id,g)=>g==='all'||id.startsWith(g);
+function catalogue(){
+  const q=nm(state.src.q.trim());
+  const list=Object.entries(sources).filter(([id,s])=>inGroup(id,state.src.group)&&nm(s.slice(0,2).join(' ')).includes(q));
+  if(!list.length)return '<p class="hint">Aucune référence trouvée.</p>';
+  return list.map(([id,[a,t,u]],i)=>{let host='';try{host=new URL(u).hostname.replace(/^www\./,'');}catch(e){}
+    return `<a class="src-card" style="animation-delay:${Math.min(i,12)*25}ms" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="si">${sourceIcon(id)}</span><span><small>${esc(a)}</small><b>${esc(t)}</b><em>${esc(host)}</em></span>${icon('ext')}</a>`;}).join('');
+}
+function biblio(){
+  return secHead(5,'Sources et méthode','Références consultées le 13 décembre 2026.',exportBtn('raw','Extrait Findex'))
+  +`<div class="sec-body"><div class="src-tools"><label class="search">${icon('search')}<span class="sr">Rechercher une référence</span><input type="search" id="q" value="${esc(state.src.q)}" placeholder="Autorité ou titre…"></label>
+    ${srcGroups.map(([g,l])=>`<button type="button" class="chip" data-act="src-group" data-v="${g}" aria-pressed="${state.src.group===g}">${l}<em>${Object.keys(sources).filter(id=>inGroup(id,g)).length}</em></button>`).join('')}</div>
+  <div class="cards" id="catalogue" aria-live="polite">${catalogue()}</div>
+  <div class="acc"><details open><summary>Méthode</summary><ul>
+    <li>Chaque cellule juridique résume le mécanisme documenté dans les références indiquées. Les cadres, projets, mises en garde et dispositifs d’expérimentation sont qualifiés selon leur portée.</li>
+    <li>Les trois niveaux de la matrice (opérationnel, partiel, restrictif ou en projet) sont une lecture qualitative des statuts, pas une notation officielle.</li>
+    <li>${esc(findex.provenance)} Les chiffres décrivent l’inclusion et les usages. Les différences observées ne suffisent pas à établir l’effet d’une réglementation sur ces usages.</li>
+    <li>Les écarts correspondent à la différence entre deux taux, en points de pourcentage. La composition des sous-groupes et l’incertitude d’enquête sont à prendre en compte.</li>
+    <li>En 2024, les marges d’erreur globales publiées sont de 3,4 points au Maroc, 3,7 en France et en Égypte et 4,4 au Nigéria. Elles varient selon le sous-groupe. La connectivité mobile française provient du Gallup World Poll intégré au recueil de la Banque mondiale.</li>
+  </ul></details>
+  <details><summary>Dictionnaire des indicateurs</summary><div class="dict">${Object.values(findex.metrics).map(([n,d,u])=>`<div><b>${esc(n)}</b>${esc(d)} <span class="note">· ${u}</span></div>`).join('')}</div></details></div></div>`;
+}
+
+/* ---------- Render ---------- */
+function writeHash(){try{history.replaceState(null,'','#s='+state.section+'&c='+state.focus);}catch(e){}}
+function renderMain(){
+  stopPlay();hideTip();
+  main.dataset.s=state.section;
+  main.innerHTML=[atlas,law,ind,practice,roadmap,biblio][state.section]();
+  if(state.section===0)updateMap();
+  if(state.section===2)bindTrend();
+  main.querySelectorAll('[data-count]').forEach(el=>countUp(el,Number(el.dataset.count),el.dataset.unit||'%'));
+  writeHash();
+}
+function renderAll(){renderHero();renderNav();renderMain();document.querySelectorAll('.pulse [data-count]').forEach(el=>countUp(el,Number(el.dataset.count)));}
+function go(i){
+  if(i<0||i>=sections.length)return;
+  state.section=i;renderNav();renderMain();
+  const vp=$('#viewport'),top=nav.offsetTop;
+  if(state.present)vp.scrollTop=0;else vp.scrollTo({top,behavior:reduced?'auto':'smooth'});
+}
+function setFocus(c,keepScroll){
+  state.focus=c;renderHero();renderNav();
+  if(state.section===0)updateMap();else{const vp=$('#viewport'),s=vp.scrollTop;renderMain();if(keepScroll)vp.scrollTop=s;}
+  writeHash();
+}
+
+/* ---------- Export ---------- */
+function csv(rows){return rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n');}
+function file(type){
+  let rows,name;
+  if(type==='law'){name='matrice-reglementaire';rows=[['pays','critère','lecture','synthèse','détail','statut','sources'],...codes.flatMap(c=>country[c].map(([t,b,s,ids],i)=>[names[c],columnNames[i],tierLabel[tier[c][i]],t,b,s,ids.map(id=>sources[id][2]).join(' | ')]))];}
+  else if(type==='map'){name='carte-'+state.map.metric;rows=[['pays','année','indicateur','valeur','unité'],...codes.flatMap(c=>findex.years.map(y=>[names[c],y,findex.metrics[state.map.metric][0],val(c,y,state.map.metric),'%']))];}
+  else{name=type==='raw'?'global-findex-extrait-source':'indicateurs-findex';
+    const ms=state.ind.view==='table'||state.ind.view==='gender'?Object.keys(findex.metrics):[state.ind.metric];
+    rows=[['pays','année','indicateur','valeur','unité'],...codes.flatMap(c=>ms.flatMap(m=>findex.years.map(y=>[names[c],y,findex.metrics[m][0],val(c,y,m),unitOf(m)])))];}
+  const url=URL.createObjectURL(new Blob(['﻿',type==='raw'?findex.raw:csv(rows)],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+
+/* ---------- Events ---------- */
+function setTheme(){
+  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('fd-theme',t);}catch(e){}
+  if(state.section===0){renderMain();}
+}
+function togglePresent(){state.present=!state.present;document.body.classList.toggle('present',state.present);renderNav();if(state.present)$('#viewport').scrollTop=0;}
+function act(el){
+  const a=el.dataset.act,v=el.dataset.v;
+  switch(a){
+    case 'focus':return setFocus(v,true);
+    case 'section':return go(Number(v));
+    case 'prev':return go(state.section-1);
+    case 'next':return go(state.section+1);
+    case 'map-metric':{stopPlay();state.map.metric=v;const y=yearsFor(v);if(!y.includes(state.map.year))state.map.year=y.at(-1);return updateMap();}
+    case 'map-year':stopPlay();state.map.year=Number(v);return updateMap();
+    case 'play':return togglePlay();
+    case 'explore':Object.assign(state.ind,{view:'trend',metric:state.map.metric,hidden:[]});return go(2);
+    case 'law-view':state.law.view=v;return renderMain();
+    case 'law-filter':state.law.filter=v;return renderMain();
+    case 'cell':{const [c,i]=v.split(':');return selectCell(c,Number(i));}
+    case 'duel-with':Object.assign(state.law,{view:'duel',a:state.focus,b:v});return renderMain();
+    case 'duel-swap':[state.law.a,state.law.b]=[state.law.b,state.law.a];return renderMain();
+    case 'goto-law':{const [c,i]=v.split(':');Object.assign(state.law,{view:'matrix',axis:Number(i),filter:'all'});state.focus=c;renderHero();return go(1);}
+    case 'focus-go':state.focus=v;state.law.view='matrix';renderHero();return go(1);
+    case 'ind-view':state.ind.view=v;return renderMain();
+    case 'ind-mode':state.ind.mode=v;return renderMain();
+    case 'ind-toggle':{const h=state.ind.hidden;state.ind.hidden=h.includes(v)?h.filter(x=>x!==v):[...h,v];return renderMain();}
+    case 'ind-metric':Object.assign(state.ind,{view:'trend',metric:v});return renderMain();
+    case 'scenario':state.scenario=Number(v);return renderMain();
+    case 'rec':state.rec=Math.max(0,Math.min(recs.length-1,Number(v)));return renderMain();
+    case 'src-group':state.src.group=v;return renderMain();
+    case 'export':return file(v);
+    case 'theme':return setTheme();
+    case 'present':return togglePresent();
+    case 'ask':return openAsk();
+  }
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.closest('dialog'))act(el);});
+document.addEventListener('change',e=>{
+  const f=e.target.dataset.field;if(!f)return;
+  const [grp,key]=f.split('.');state[grp][key]=key==='year'?Number(e.target.value):e.target.value;
+  if(grp==='law'&&state.law.a===state.law.b){const o=key==='a'?'b':'a';state.law[o]=codes.find(c=>c!==state.law[key]);}
+  renderMain();$(`[data-field="${f}"]`)?.focus({preventScroll:true});
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){state.src.q=e.target.value;$('#catalogue').innerHTML=catalogue();}});
+document.addEventListener('mousemove',e=>{
+  const g=e.target.closest?.('.cty');
+  if(!g){if(!e.target.closest?.('#hover'))hideTip();return;}
+  const c=g.dataset.v,{metric:m,year:y}=state.map,v=val(c,y,m);
+  const prior=yearsFor(m).filter(t=>t<y&&val(c,t,m)!=null).at(-1);
+  showTip(`<b>${names[c]}</b>${esc(findex.metrics[m][0])} · ${y}<div class="row" style="--cc:${col(c)}"><span><i></i>Valeur</span><span>${fr(v)}</span></div>${prior&&v!=null?`<div class="row"><span>Depuis ${prior}</span><span>${signed(v-val(c,prior,m))}</span></div>`:''}`,e.clientX,e.clientY);
+});
+document.addEventListener('keydown',e=>{
+  const inField=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return openAsk();}
+  if(e.key==='/'&&!inField&&!box.open){e.preventDefault();return openAsk();}
+  if(e.target.matches?.('g[role=button]')&&['Enter',' '].includes(e.key)){e.preventDefault();return act(e.target);}
+  if(e.target.classList?.contains('mx-cell')&&e.key.startsWith('Arrow')){
+    e.preventDefault();let r=Number(e.target.dataset.r),c=Number(e.target.dataset.c);
+    if(e.key==='ArrowUp')r=Math.max(0,r-1);if(e.key==='ArrowDown')r=Math.min(5,r+1);if(e.key==='ArrowLeft')c=Math.max(0,c-1);if(e.key==='ArrowRight')c=Math.min(3,c+1);
+    const code=codes[c];selectCell(code,r);
+    requestAnimationFrame(()=>$(`.mx-cell[data-r="${r}"][data-c="${c}"]`)?.focus());return;
+  }
+  if(state.present&&!inField&&!box.open){
+    if(e.key==='ArrowRight'){e.preventDefault();go(state.section+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(state.section-1);}
+    if(e.key==='Escape')togglePresent();
+  }
+});
+
+/* ---------- Ask palette (local rules + Streamlit bridge) ---------- */
+const box=document.createElement('dialog');box.className='ask';box.setAttribute('aria-label','Rechercher ou poser une question');
+box.innerHTML=`<form class="ask-form">${icon('search')}<input maxlength="240" aria-label="Votre question" placeholder="Posez une question ou tapez une commande…"><kbd>Échap</kbd></form><div class="ask-body"><div id="answer" aria-live="polite"></div><div id="cmds"></div></div>`;
+document.body.append(box);
+const answer=box.querySelector('#answer'),input=box.querySelector('input'),cmdsEl=box.querySelector('#cmds');
+const suggestions=['Comment se situe le Maroc ?','Maroc et Nigéria, quels paiements en 2024 ?','Qui supervise la Fintech en Égypte ?','Quel cadre crypto en France ?','Quelles recommandations pour le Maroc ?','Écart hommes femmes au Nigéria'];
+const commands=[
+  ...sections.map((s,i)=>({g:'Aller à',label:s,icon:'arrow',run:()=>go(i)})),
+  ...codes.map(c=>({g:'Pays focus',label:'Suivre '+names[c],icon:'globe',run:()=>setFocus(c)})),
+  {g:'Affichage',label:'Basculer le thème clair / sombre',icon:'moon',run:setTheme},
+  {g:'Affichage',label:'Mode présentation',icon:'present',run:togglePresent},
+  {g:'Export',label:'Télécharger la matrice (CSV)',icon:'down',run:()=>file('law')},
+  {g:'Export',label:'Télécharger l’extrait Findex (CSV)',icon:'down',run:()=>file('raw')}
+];
+function renderCmds(){
+  const q=nm(input.value.trim());
+  const sug=suggestions.filter(s=>!q||nm(s).includes(q)).map(s=>({g:'Questions proposées',label:s,icon:'search',ask:true}));
+  const cm=commands.filter(c=>!q||nm(c.label+' '+c.g).includes(q));
+  const all=[...sug,...cm];cmdsEl._items=all;
+  let last='';cmdsEl.innerHTML=all.map((c,i)=>{const h=c.g!==last?`<p class="cmd-g">${c.g}</p>`:'';last=c.g;return h+`<button type="button" class="cmd" data-i="${i}">${icon(c.icon)}<span>${esc(c.label)}</span>${c.ask?'<small>Entrée</small>':''}</button>`;}).join('')||'<p class="hint" style="padding:10px">Appuyez sur Entrée pour poser cette question.</p>';
+}
+function openAsk(){if(box.open)return;answer.innerHTML='';input.value='';renderCmds();box.showModal();input.focus();}
+input.addEventListener('input',renderCmds);
+cmdsEl.addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;const c=cmdsEl._items[Number(b.dataset.i)];if(c.ask)ask(c.label);else{box.close();c.run();}});
+box.addEventListener('click',e=>{
+  if(e.target===box)return box.close();
+  const g=e.target.closest('[data-goto]');if(g){const [c,i]=g.dataset.goto.split(':');box.close();Object.assign(state.law,{view:'matrix',axis:Number(i)});state.focus=c;renderHero();go(1);}
+});
+function localQuery(question){
+  const text=nm(question).replace(/[^a-z0-9]+/g,' ').trim();
+  const matches=key=>Object.entries(D.rules[key]).filter(([,r])=>new RegExp('\\b(?:'+r+')\\b').test(text)).map(([id])=>id);
+  const countries=matches('countries');
+  return {countries,intent:matches('intents')[0]||(countries.length&&text.split(' ').length<=2?'profile':''),years:text.match(/\b20[0-9]{2}\b/g)||[]};
+}
+function respond({countries=[],intent='',years=[]}){
+  const group=countries.length?countries:codes,dates=years.length?[...new Set(years.map(Number))]:[state.map.year];
+  const P=t=>'<p>'+esc(t)+'</p>';
+  if(intent==='rec')return recs.map((r,i)=>P(r[0]+' · '+recTitles[i]+' — '+r[2])).join('')+srcList(['maDraft','ngSand','frProtect']);
+  if(intent.startsWith('law')){const i=Number(intent.slice(3));
+    return P('Veille du 13 décembre 2026 · '+columnNames[i])+group.map(c=>`<div class="ans-block" style="--cc:${col(c)}"><b>${names[c]} — ${esc(country[c][i][0])}</b>${P(country[c][i][1])}${srcList(country[c][i][3])}</div>`).join('')+`<p><button type="button" class="link" data-goto="${group[0]}:${i}">Ouvrir dans la matrice ${icon('arrow')}</button></p>`;}
+  if(!intent)return P('Je peux comparer les comptes, les paiements et les six critères juridiques. Précisez le pays et le thème.');
+  const metrics=intent==='profile'?(countries.length===1?['account','digital','merchant']:[state.map.metric]):[intent];
+  return dates.map(t=>!findex.years.includes(t)?P('Vagues disponibles : '+findex.years.join(', ')):metrics.map(m=>{
+    const rows=group.map(c=>[c,val(c,t,m)]).sort((a,b)=>(b[1]??-999)-(a[1]??-999));
+    const diff=rows.length===2&&rows[0][1]!=null&&rows[1][1]!=null?rows[0][1]-rows[1][1]:null;
+    return `<div class="ans-block" style="--cc:var(--focus)"><b>${esc(findex.metrics[m][0])} · ${t}</b><p>${rows.map(([c,n])=>names[c]+' '+fmt(n,m)).join(' · ')}${diff==null?'':' · écart de '+fr(diff,'pts')}</p></div>`;
+  }).join('')).join('')+srcList(['wb']);
+}
+let pendingId='';
+const embedded=location.protocol!=='file:'&&location.pathname.includes('/component/');
+const post=(type,data={})=>window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...data},'*');
+function ask(question){
+  if(!question.trim())return;
+  input.value=question;pendingId=String(Date.now());
+  if(embedded){answer.textContent='Recherche…';post('setComponentValue',{value:{id:pendingId,question},dataType:'json'});}
+  else answer.innerHTML=respond(localQuery(question));
+}
+box.querySelector('form').onsubmit=e=>{e.preventDefault();ask(input.value);};
+if(embedded){
+  window.addEventListener('message',e=>{if(e.source!==window.parent||e.data?.type!=='streamlit:render')return;const reply=e.data.args?.reply;if(reply?.id&&reply.id===pendingId)answer.innerHTML=respond(reply);});
+  post('componentReady',{apiVersion:1});post('setFrameHeight',{height:window.innerHeight});
+}
+
+if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))$('#kk').textContent='Ctrl K';
+renderAll();
+</script>
+</body>
+</html>
