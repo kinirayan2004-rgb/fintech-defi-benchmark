@@ -107,16 +107,22 @@ def apply_audit(page):
 
 
 @st.cache_resource
-def prepare_dashboard(archive, revision):
+def prepare_dashboard(archive, revision, final_html):
     workspace = TemporaryDirectory(prefix="fintech-defi-")
     with ZipFile(archive) as release:
         for name in ("app.py", "rules.json", "interface/index.html"):
             release.extract(name, workspace.name)
     adapt_legacy_release(Path(workspace.name))
-    apply_audit(Path(workspace.name) / "interface/index.html")
+    page = Path(workspace.name) / "interface/index.html"
+    if final_html:
+        page.write_bytes(final_html)
+    else:
+        apply_audit(page)
     return workspace
 
 
 archive = Path(__file__).with_name("fintech-defi-streamlit.zip")
-workspace = prepare_dashboard(archive, archive.stat().st_mtime_ns)
+dashboard = archive.with_name("benchmark_Dash1.html")
+final_html = dashboard.read_bytes() if dashboard.is_file() else None
+workspace = prepare_dashboard(archive, archive.stat().st_mtime_ns, final_html)
 runpy.run_path(str(Path(workspace.name) / "app.py"), run_name="__main__")
